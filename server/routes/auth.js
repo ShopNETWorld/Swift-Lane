@@ -275,7 +275,8 @@ router.get('/users', authenticateToken, requireRole('superadmin', 'admin'), asyn
     .from('users')
     .select('*')
     .eq('role', 'client')
-    .or(`assigned_admin_id.eq.${req.user.id},created_by_user_id.eq.${req.user.id}`);
+    .or(`assigned_admin_id.eq.${req.user.id},created_by_user_id.eq.${req.user.id}`)
+    .order('created_at', { ascending: false });
 
   if (error) return res.status(500).json({ error: 'Failed to fetch clients' });
   return res.json(clients.map(u => ({ ...safeUser(u), permissions: [] })));
@@ -458,9 +459,9 @@ router.put('/users/:id', authenticateToken, async (req, res) => {
       const hasPerm = adminUser?.permissions?.includes('manage_clients') || adminUser?.permissions?.includes('*');
       if (!hasPerm) return res.status(403).json({ error: 'Permission denied: Requires "manage_clients" permission.' });
 
-      // Verify this client belongs to this admin
-      const { data: targetClient } = await supabase.from('users').select('id, assigned_admin_id, created_by_user_id').eq('id', id).single();
-      if (!targetClient || (targetClient.assigned_admin_id !== req.user.id && targetClient.created_by_user_id !== req.user.id)) {
+      // Verify this target user is a client who belongs to this admin
+      const { data: targetClient } = await supabase.from('users').select('id, role, assigned_admin_id, created_by_user_id').eq('id', id).single();
+      if (!targetClient || targetClient.role !== 'client' || (targetClient.assigned_admin_id !== req.user.id && targetClient.created_by_user_id !== req.user.id)) {
         return res.status(403).json({ error: 'Permission denied: You can only edit clients assigned to or created by you.' });
       }
     } else {
@@ -497,7 +498,10 @@ router.put('/users/:id', authenticateToken, async (req, res) => {
   }
 
   // Update password if provided
-  if (password && password.trim().length >= 6) {
+  if (password !== undefined && password !== null && password.trim() !== '') {
+    if (password.trim().length < 6) {
+      return res.status(400).json({ error: 'Password must be at least 6 characters long.' });
+    }
     const salt = await bcrypt.genSalt(10);
     updates.password_hash = await bcrypt.hash(password.trim(), salt);
   }
@@ -516,6 +520,85 @@ router.put('/users/:id', authenticateToken, async (req, res) => {
 
   logSecurityEvent('USER_PROFILE_UPDATED', req, `Target ID: ${id} Edited by: ${req.user.email}`);
   res.json({ message: 'User information updated successfully', user: safeUser(updated) });
+});
+
+// ─── 10. POST /api/auth/users/:id/reset-password ─────────────────────────────
+// Admin: can reset/change password for their assigned/created clients
+// Super Admin: can reset/change password for both clients and admins (and superadmins)
+router.post('/users/:id/reset-password', authenticateToken, requireRole('superadmin', 'admin'), async (req, res) => {
+  const { id } = req.params;
+  const { newPassword, sendEmailNotification } = req.body;
+
+  const cleanPassword = (newPassword || '').trim();
+  if (cleanPassword.length < 6) {
+    return res.status(400).json({ error: 'New password must be at least 6 characters long.' });
+  }
+
+  const { data: targetUser, error: findErr } = await supabase
+    .from('users')
+    .select('*')
+    .eq('id', id)
+    .single();
+
+  if (findErr || !targetUser) {
+    return res.status(404).json({ error: 'User not found.' });
+  }
+
+  if (req.user.role === 'admin') {
+    if (targetUser.role !== 'client') {
+      return res.status(403).json({ error: 'Permission denied: Admins can only reset passwords for client accounts.' });
+    }
+    if (targetUser.assigned_admin_id !== req.user.id && targetUser.created_by_user_id !== req.user.id) {
+      return res.status(403).json({ error: 'Permission denied: You can only reset passwords for clients assigned to or created by you.' });
+    }
+  }
+
+  const salt = await bcrypt.genSalt(10);
+  const password_hash = await bcrypt.hash(cleanPassword, salt);
+
+  const { error: updateErr } = await supabase
+    .from('users')
+    .update({ password_hash, updated_at: new Date().toISOString() })
+    .eq('id', id);
+
+  if (updateErr) {
+    console.error('Reset password error:', updateErr);
+    return res.status(500).json({ error: 'Failed to reset password. Please try again.' });
+  }
+
+  logSecurityEvent(
+    'PASSWORD_RESET_BY_ADMIN',
+    req,
+    `Target: ${targetUser.email} (${targetUser.role}) reset by ${req.user.email} (${req.user.role})`
+  );
+
+  if (sendEmailNotification) {
+    sendEmail({
+      to: targetUser.email,
+      subject: 'Swift Line Courier - Your Password Has Been Reset',
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
+          <div style="background-color: #0F2C59; padding: 15px; border-radius: 8px; text-align: center; color: white;">
+            <h2 style="margin: 0; color: #FF6B00;">SWIFT LINE WORLDWIDE COURIER</h2>
+            <p style="margin: 5px 0 0 0; font-size: 12px;">Account Password Updated</p>
+          </div>
+          <div style="padding: 20px 0;">
+            <p>Hello <strong>${targetUser.full_name || 'Valued User'}</strong>,</p>
+            <p>An administrator has updated the password for your Swift Line account (<strong>${targetUser.email}</strong>).</p>
+            <p>Your new login password is:</p>
+            <div style="background-color: #f1f5f9; padding: 14px; border-radius: 6px; font-family: monospace; font-size: 18px; font-weight: bold; text-align: center; color: #0F2C59; letter-spacing: 1px;">
+              ${cleanPassword}
+            </div>
+            <p style="font-size: 12px; color: #64748b; margin-top: 15px;">If you have any questions, please contact your account administrator or support@myswiftline.com.</p>
+          </div>
+        </div>
+      `
+    }).catch(err => console.error('Failed to dispatch password reset notification email:', err));
+  }
+
+  res.json({
+    message: `Password for "${targetUser.full_name}" (${targetUser.role}) has been updated successfully.`
+  });
 });
 
 export default router;

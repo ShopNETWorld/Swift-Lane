@@ -35,9 +35,14 @@ router.get('/track/:trackingNumber', async (req, res) => {
     service_type: shipment.service_type,
     estimated_delivery: shipment.estimated_delivery,
     weight_kg: shipment.weight_kg,
+    dimensions_cm: shipment.dimensions_cm,
+    declared_value_usd: shipment.declared_value_usd,
+    shipping_cost_usd: shipment.shipping_cost_usd,
     created_at: shipment.created_at,
     sender_name: shipment.sender_name,
+    sender_country: shipment.sender_country,
     recipient_name: shipment.recipient_name,
+    recipient_country: shipment.recipient_country,
     tracking_events: (shipment.tracking_events || []).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
   });
 });
@@ -59,14 +64,17 @@ router.get('/', authenticateToken, async (req, res) => {
     const clientIds = (managedClients || []).map(u => u.id);
     const clientEmails = (managedClients || []).map(u => u.email.toLowerCase());
 
-    if (clientIds.length === 0) return res.json([]);
+    // Build filter for admin-scoped shipments (always include shipments directly assigned to this admin)
+    const filters = [`assigned_admin_id.eq.${req.user.id}`];
+    if (clientIds.length > 0) {
+      filters.push(...clientIds.map(id => `created_by_user_id.eq.${id}`));
+    }
+    if (clientEmails.length > 0) {
+      filters.push(...clientEmails.map(e => `sender_email.ilike.${e}`));
+      filters.push(...clientEmails.map(e => `recipient_email.ilike.${e}`));
+    }
 
-    // Build filter for admin-scoped shipments
-    const idFilter = clientIds.map(id => `created_by_user_id.eq.${id}`).join(',');
-    const emailFilter = clientEmails.map(e => `sender_email.ilike.${e}`).join(',');
-    const recipFilter = clientEmails.map(e => `recipient_email.ilike.${e}`).join(',');
-
-    query = query.or(`assigned_admin_id.eq.${req.user.id},${idFilter},${emailFilter},${recipFilter}`);
+    query = query.or(filters.join(','));
   }
   // superadmin gets all — no filter
 
@@ -76,7 +84,12 @@ router.get('/', authenticateToken, async (req, res) => {
     return res.status(500).json({ error: 'Failed to fetch shipments' });
   }
 
-  res.json(shipments.map(s => ({
+  // If a shipment is explicitly assigned to another admin, keep it strictly in that admin's dashboard
+  const scopedShipments = req.user.role === 'admin'
+    ? shipments.filter(s => !s.assigned_admin_id || s.assigned_admin_id === req.user.id)
+    : shipments;
+
+  res.json(scopedShipments.map(s => ({
     ...s,
     tracking_events: (s.tracking_events || []).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
   })));
@@ -94,7 +107,7 @@ router.post('/', authenticateToken, async (req, res) => {
     sender_name, sender_email, sender_phone, sender_address, sender_country,
     recipient_name, recipient_email, recipient_phone, recipient_address, recipient_country,
     courier_partner, service_type, weight_kg, dimensions_cm, declared_value_usd, notes,
-    assigned_client_id
+    assigned_client_id, assigned_admin_id: requestedAdminId
   } = req.body;
 
   if (!sender_name || !recipient_name || !weight_kg || !sender_country || !recipient_country) {
@@ -103,15 +116,20 @@ router.post('/', authenticateToken, async (req, res) => {
 
   const tracking_number = generateTrackingNumber(recipient_country);
   const weight = parseFloat(weight_kg) || 1.0;
-  const shipping_cost_usd = Math.round((25.00 + weight * 4.50) * 100) / 100;
+  const shipping_cost_usd = Math.round((25.00 + Math.max(0, weight - 1) * 4.50 + 15.00) * 100) / 100;
 
   let assigned_admin_id = null;
   if (req.user.role === 'admin') {
     assigned_admin_id = req.user.id;
+  } else if (req.user.role === 'superadmin') {
+    assigned_admin_id = requestedAdminId || null;
   } else if (req.user.role === 'client') {
     const { data: clientUser } = await supabase.from('users').select('assigned_admin_id').eq('id', req.user.id).single();
     assigned_admin_id = clientUser?.assigned_admin_id || null;
   }
+
+      const parsedDeclaredValue = parseFloat(declared_value_usd);
+  const finalDeclaredValue = !Number.isNaN(parsedDeclaredValue) && parsedDeclaredValue >= 0 ? parsedDeclaredValue : 100.00;
 
   const { data: newShipment, error: shipErr } = await supabase
     .from('shipments')
@@ -131,7 +149,7 @@ router.post('/', authenticateToken, async (req, res) => {
       service_type: service_type || 'EXPRESS_AIR',
       weight_kg: weight,
       dimensions_cm: dimensions_cm || '30x20x15',
-      declared_value_usd: parseFloat(declared_value_usd) || 100.00,
+      declared_value_usd: finalDeclaredValue,
       shipping_cost_usd,
       payment_status: 'PAID',
       status: 'ORDER_CREATED',
@@ -202,9 +220,11 @@ router.put('/:id/status', authenticateToken, requireRole('admin', 'superadmin'),
 
     const isAuthorized =
       shipment.assigned_admin_id === req.user.id ||
-      managedClientIds.includes(shipment.created_by_user_id) ||
-      managedClientEmails.includes(shipment.sender_email?.toLowerCase()) ||
-      managedClientEmails.includes(shipment.recipient_email?.toLowerCase());
+      (!shipment.assigned_admin_id && (
+        managedClientIds.includes(shipment.created_by_user_id) ||
+        managedClientEmails.includes(shipment.sender_email?.toLowerCase()) ||
+        managedClientEmails.includes(shipment.recipient_email?.toLowerCase())
+      ));
 
     if (!isAuthorized) {
       return res.status(403).json({ error: 'Access denied: You are not assigned to manage this shipment.' });
@@ -275,9 +295,11 @@ router.put('/:id', authenticateToken, requireRole('admin', 'superadmin'), async 
 
     const isAuthorized =
       shipment.assigned_admin_id === req.user.id ||
-      managedClientIds.includes(shipment.created_by_user_id) ||
-      managedClientEmails.includes(shipment.sender_email?.toLowerCase()) ||
-      managedClientEmails.includes(shipment.recipient_email?.toLowerCase());
+      (!shipment.assigned_admin_id && (
+        managedClientIds.includes(shipment.created_by_user_id) ||
+        managedClientEmails.includes(shipment.sender_email?.toLowerCase()) ||
+        managedClientEmails.includes(shipment.recipient_email?.toLowerCase())
+      ));
 
     if (!isAuthorized) {
       return res.status(403).json({ error: 'Access denied: You are not assigned to manage this shipment.' });
@@ -288,7 +310,8 @@ router.put('/:id', authenticateToken, requireRole('admin', 'superadmin'), async 
     sender_name, sender_email, sender_phone, sender_address, sender_country,
     recipient_name, recipient_email, recipient_phone, recipient_address, recipient_country,
     courier_partner, service_type, weight_kg, dimensions_cm, declared_value_usd, shipping_cost_usd,
-    payment_status, status, current_location, origin, destination, estimated_delivery, notes
+    payment_status, status, current_location, origin, destination, estimated_delivery, notes,
+    assigned_admin_id
   } = req.body;
 
   const updates = { updated_at: new Date().toISOString() };
@@ -313,16 +336,28 @@ router.put('/:id', authenticateToken, requireRole('admin', 'superadmin'), async 
 
   if (courier_partner !== undefined) updates.courier_partner = courier_partner.trim();
   if (service_type !== undefined) updates.service_type = service_type.trim();
-  if (weight_kg !== undefined) updates.weight_kg = parseFloat(weight_kg) || shipment.weight_kg;
+  if (weight_kg !== undefined) {
+    const parsedWeight = parseFloat(weight_kg);
+    if (!Number.isNaN(parsedWeight) && parsedWeight > 0) updates.weight_kg = parsedWeight;
+  }
   if (dimensions_cm !== undefined) updates.dimensions_cm = dimensions_cm.trim();
-  if (declared_value_usd !== undefined) updates.declared_value_usd = parseFloat(declared_value_usd) || shipment.declared_value_usd;
-  if (shipping_cost_usd !== undefined) updates.shipping_cost_usd = parseFloat(shipping_cost_usd) || shipment.shipping_cost_usd;
+  if (declared_value_usd !== undefined && declared_value_usd !== null && declared_value_usd !== '') {
+    const parsedVal = parseFloat(declared_value_usd);
+    if (!Number.isNaN(parsedVal) && parsedVal >= 0) updates.declared_value_usd = parsedVal;
+  }
+  if (shipping_cost_usd !== undefined && shipping_cost_usd !== null && shipping_cost_usd !== '') {
+    const parsedCost = parseFloat(shipping_cost_usd);
+    if (!Number.isNaN(parsedCost) && parsedCost >= 0) updates.shipping_cost_usd = parsedCost;
+  }
   if (payment_status !== undefined) updates.payment_status = payment_status;
   if (current_location !== undefined) updates.current_location = current_location.trim();
   if (origin !== undefined) updates.origin = origin.trim();
   if (destination !== undefined) updates.destination = destination.trim();
   if (estimated_delivery !== undefined) updates.estimated_delivery = estimated_delivery;
   if (notes !== undefined) updates.notes = notes.trim();
+  if (req.user.role === 'superadmin' && assigned_admin_id !== undefined) {
+    updates.assigned_admin_id = assigned_admin_id || null;
+  }
 
   const statusChanged = status && status !== shipment.status;
   if (status) updates.status = status;
@@ -357,6 +392,65 @@ router.put('/:id', authenticateToken, requireRole('admin', 'superadmin'), async 
   logSecurityEvent('SHIPMENT_UPDATED', req, `Tracking: ${shipment.tracking_number} edited by ${req.user.email}`);
 
   res.json({ message: 'Shipment updated successfully', shipment: updatedShipment });
+});
+
+// ─── 4c. POST /api/shipments/:id/assign (SuperAdmin assigns shipment to Admin) ─
+router.post('/:id/assign', authenticateToken, requireRole('superadmin'), async (req, res) => {
+  const { id } = req.params;
+  const { adminId } = req.body;
+
+  const { data: shipment, error: findErr } = await supabase
+    .from('shipments')
+    .select('*')
+    .or(`id.eq.${id},tracking_number.ilike.${id}`)
+    .single();
+
+  if (findErr || !shipment) {
+    return res.status(404).json({ error: 'Shipment not found.' });
+  }
+
+  let assignedAdminName = 'Unassigned';
+  if (adminId) {
+    const { data: adminUser } = await supabase
+      .from('users')
+      .select('id, full_name, role')
+      .eq('id', adminId)
+      .in('role', ['admin', 'superadmin'])
+      .single();
+
+    if (!adminUser) {
+      return res.status(404).json({ error: `Admin with ID "${adminId}" not found.` });
+    }
+    assignedAdminName = adminUser.full_name;
+  }
+
+  const { data: updatedShipment, error: updateErr } = await supabase
+    .from('shipments')
+    .update({
+      assigned_admin_id: adminId || null,
+      updated_at: new Date().toISOString()
+    })
+    .eq('id', shipment.id)
+    .select()
+    .single();
+
+  if (updateErr) {
+    console.error('Assign shipment error:', updateErr);
+    return res.status(500).json({ error: 'Failed to assign shipment to admin.' });
+  }
+
+  logSecurityEvent(
+    'SHIPMENT_ADMIN_ASSIGNED',
+    req,
+    `Tracking: ${shipment.tracking_number} → Admin: ${adminId ? assignedAdminName : 'UNASSIGNED'}`
+  );
+
+  res.json({
+    message: adminId
+      ? `Shipment ${shipment.tracking_number} assigned to ${assignedAdminName}.`
+      : `Shipment ${shipment.tracking_number} unassigned.`,
+    shipment: updatedShipment
+  });
 });
 
 // ─── 5. DELETE /api/shipments/:id (SuperAdmin only) ─────────────────────────

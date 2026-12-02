@@ -20,6 +20,14 @@ export default function LabelGenerator({ shipment, onClose }) {
 
   if (!shipment) return null;
 
+  const parsedDeclared = parseFloat(shipment.declared_value_usd);
+  const declaredValue = Number.isNaN(parsedDeclared) ? 0 : parsedDeclared;
+  const weight = parseFloat(shipment.weight_kg) || 1;
+  const baseCost = 25.00;
+  const weightFee = Math.max(0, (weight - 1) * 4.50);
+  const insuranceFee = 15.00;
+  const totalCost = declaredValue + baseCost + weightFee + insuranceFee;
+
   const handlePrint = () => {
     window.print();
   };
@@ -62,7 +70,9 @@ export default function LabelGenerator({ shipment, onClose }) {
             <div className="flex justify-between items-center border-b-2 border-black pb-2">
               <div>
                 <h2 className="font-black text-lg tracking-tight text-[#0F2C59]">SWIFT LINE EXPRESS</h2>
-                <p className="text-[9px] font-bold tracking-widest text-slate-600">WORLDWIDE COURIER NETWORK</p>
+                <p className="text-[9px] font-bold tracking-widest text-slate-600">
+                  SELECTED CARRIER: <span className="text-black uppercase">{shipment.courier_partner || 'Swift Line Express'}</span>
+                </p>
               </div>
               <div className="text-right">
                 <span className="inline-block bg-black text-white font-bold text-sm px-2 py-0.5 uppercase rounded-sm">
@@ -140,8 +150,16 @@ export default function LabelGenerator({ shipment, onClose }) {
               </div>
               <div>
                 <span className="text-slate-500 block text-[8px]">VALUE</span>
-                <span>${shipment.declared_value_usd || '100'} USD</span>
+                <span>${declaredValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD</span>
               </div>
+            </div>
+
+            {/* Total Freight + Declared Value Bar */}
+            <div className="flex justify-between items-center border-b-2 border-black pb-2 text-[9px] font-bold bg-slate-50 px-2 py-1">
+              <span className="text-slate-600 uppercase">TOTAL INVOICE &amp; FREIGHT PAID:</span>
+              <span className="text-[#0F2C59] font-black text-[10px]">
+                ${totalCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD
+              </span>
             </div>
 
             {/* Bottom Customs Statement */}

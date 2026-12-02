@@ -119,7 +119,7 @@ export default function LiveTracking({ onSelectLabel, onSelectReceipt }) {
               </h3>
               <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/50 text-[#FF6B00] text-xs font-bold">
                 <Truck className="w-3.5 h-3.5" />
-                <span>{shipment.courier_partner} ({shipment.service_type})</span>
+                <span>Carrier: {shipment.courier_partner || 'Swift Line Express'} ({shipment.service_type})</span>
               </div>
             </div>
 
