@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import AIChatWidget from './components/AIChatWidget';
+import SplashScreen from './components/SplashScreen';
 import Home from './pages/Home';
 import AboutUs from './pages/AboutUs';
 import TrackingPage from './pages/TrackingPage';
@@ -17,9 +18,28 @@ export default function App() {
   const [theme, setTheme] = useState(localStorage.getItem('swift_theme') || 'light');
   const [lang, setLang] = useState(localStorage.getItem('swift_lang') || 'en');
   const [user, setUser] = useState(null);
-  
+  const [showSplash, setShowSplash] = useState(true);
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+
   const [activeLabel, setActiveLabel] = useState(null);
   const [activeReceipt, setActiveReceipt] = useState(null);
+
+  // Capture PWA install prompt
+  useEffect(() => {
+    const handleBeforeInstall = (e) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    };
+    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+    return () => window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+  }, []);
+
+  const handleInstallPwa = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    setDeferredPrompt(null);
+  };
 
   // Sync theme
   useEffect(() => {
@@ -55,7 +75,7 @@ export default function App() {
   }, []);
 
   const toggleTheme = () => {
-    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
   const handleLogin = (userData, tokenData) => {
@@ -72,9 +92,9 @@ export default function App() {
 
   return (
     <Router>
-      <div className="min-h-screen flex flex-col font-sans transition-colors duration-300 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-        
-        {/* Navigation Header */}
+      {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
+
+      <div className="min-h-screen flex flex-col font-sans transition-colors duration-200 bg-[#F6F7F4] dark:bg-[#081210] text-[#0D2622] dark:text-[#F1F5F3]">
         <Header
           theme={theme}
           toggleTheme={toggleTheme}
@@ -82,55 +102,52 @@ export default function App() {
           setLang={setLang}
           user={user}
           onLogout={handleLogout}
+          canInstallPwa={Boolean(deferredPrompt)}
+          onInstallPwa={handleInstallPwa}
         />
 
-        {/* Page Views Router */}
-        <main className="flex-1">
+        <main className="flex-1 pt-[88px] sm:pt-[94px]">
           <Routes>
             <Route path="/" element={<Home lang={lang} />} />
             <Route path="/about" element={<AboutUs lang={lang} />} />
-            <Route 
-              path="/tracking" 
+            <Route
+              path="/tracking"
               element={
-                <TrackingPage 
+                <TrackingPage
                   lang={lang}
                   onSelectLabel={(shp) => setActiveLabel(shp)}
                   onSelectReceipt={(shp) => setActiveReceipt(shp)}
                 />
-              } 
+              }
             />
             <Route path="/services" element={<ServicesPage lang={lang} />} />
             <Route path="/couriers" element={<AboutUs lang={lang} />} />
             <Route path="/rates" element={<RatesPage lang={lang} />} />
             <Route path="/contact" element={<ContactPage lang={lang} />} />
-            <Route 
-              path="/dashboard" 
+            <Route
+              path="/dashboard"
               element={
-                <Dashboard 
+                <Dashboard
                   lang={lang}
-                  user={user} 
-                  onLogin={handleLogin} 
-                  onLogout={handleLogout} 
+                  user={user}
+                  onLogin={handleLogin}
+                  onLogout={handleLogout}
                 />
-              } 
+              }
             />
           </Routes>
         </main>
 
-        {/* Global Footer (shown on all pages) */}
         <Footer lang={lang} />
 
-        {/* Floating AI Chat Assistant */}
         <AIChatWidget />
 
-        {/* Global Print Modal Overlays */}
         {activeLabel && (
           <LabelGenerator shipment={activeLabel} onClose={() => setActiveLabel(null)} />
         )}
         {activeReceipt && (
           <ReceiptGenerator shipment={activeReceipt} onClose={() => setActiveReceipt(null)} />
         )}
-
       </div>
     </Router>
   );

@@ -9,15 +9,17 @@ export default {
     extend: {
       colors: {
         brand: {
-          blue: '#0F2C59',
-          darkBlue: '#0A1E3F',
-          orange: '#FF6B00',
-          orangeHover: '#E05D00',
+          pine: '#0D2622',
+          deep: '#081916',
+          emerald: '#059669',
+          emeraldHover: '#047857',
+          mint: '#10B981',
         }
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+        sans: ['"DM Sans"', 'sans-serif'],
+        display: ['"Outfit"', '"DM Sans"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       }
     },
   },

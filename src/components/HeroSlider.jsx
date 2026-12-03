@@ -1,59 +1,62 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Search, ChevronLeft, ChevronRight, Plane, Ship, ShieldCheck, Clock, Award, Globe, ArrowRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { Search, Plane, Ship, Globe, ShieldCheck, Clock, Award, ArrowRight, ArrowUpRight, Radio } from 'lucide-react';
 import { translations } from '../i18n/translations';
 
-export default function HeroSlider({ lang }) {
-  const [currentSlide, setCurrentSlide] = useState(0);
+export default function HeroSlider({ lang = 'en' }) {
+  const [activeMode, setActiveMode] = useState(0);
   const [trackingInput, setTrackingInput] = useState('');
   const navigate = useNavigate();
 
   const t = translations[lang] || translations.en;
 
-  // SOLID SLIDES - NO GRADIENT COLORS per explicit user directive
-  const slides = [
+  const modes = [
     {
-      id: 1,
-      bgClass: "bg-[#0F2C59]", // Solid Deep Navy Blue
-      accentBadge: "GLOBAL AIR & EXPRESS",
-      title: "Ultra-Fast Air Express Freight Across 220+ Countries",
-      subtitle: "Door-to-door guaranteed delivery with real-time GPS tracking and instant customs clearance.",
+      id: 'air',
+      label: 'Air Express',
+      badge: 'PRIORITY AIR CORRIDOR',
+      title: 'Precision Air Express Across 220+ Countries',
+      subtitle: 'Door-to-door guaranteed transit with real-time GPS telemetry and automated customs brokerage.',
+      statLabel: 'On-Time SLA',
+      statValue: '99.8%',
+      eta: '24 – 72 Hours',
+      route: 'JFK ➔ LHR / FRA / DXB',
       icon: Plane,
-      stat: "99.8% On-Time Arrival Rate",
-      cta: "Book Air Express",
-      image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80"
+      cta: 'Book Air Express',
+      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80'
     },
     {
-      id: 2,
-      bgClass: "bg-[#0B132B]", // Solid Dark Midnight
-      accentBadge: "OCEAN & CONTAINER FREIGHT",
-      title: "Cost-Effective Global Cargo & Ocean Shipping",
-      subtitle: "Full container load (FCL) and less-than-container load (LCL) solutions for global trade.",
+      id: 'ocean',
+      label: 'Ocean Cargo',
+      badge: 'CONTAINER & PORT FREIGHT',
+      title: 'High-Volume Ocean Freight & Port Logistics',
+      subtitle: 'Full container (FCL) and consolidated (LCL) maritime lanes with end-to-end chain of custody.',
+      statLabel: 'Annual Volume',
+      statValue: '2.4M Tons',
+      eta: '10 – 15 Days',
+      route: 'SHA ➔ RTM / LAX / SIN',
       icon: Ship,
-      stat: "2.4 Million Tons Moved Annually",
-      cta: "Get Ocean Quote",
-      image: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80"
+      cta: 'Calculate Ocean Rate',
+      image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80'
     },
     {
-      id: 3,
-      bgClass: "bg-[#1C2541]", // Solid Deep Slate Blue
-      accentBadge: "ENTERPRISE LOGISTICS",
-      title: "Integrated Courier & Multi-Carrier Solutions",
-      subtitle: "Consolidated dispatch featuring DHL, FedEx, UPS, Aramex, and Swift Line Global Express.",
+      id: 'enterprise',
+      label: 'Multi-Carrier',
+      badge: 'UNIFIED DISPATCH HUB',
+      title: 'Consolidated Global Multi-Carrier Network',
+      subtitle: 'Single-dashboard dispatch across Swift Lane Express, DHL, FedEx, UPS, Aramex, and Maersk.',
+      statLabel: 'Enterprise Clients',
+      statValue: '45,000+',
+      eta: 'Same-Day Dispatch',
+      route: 'Global Hub Mesh',
       icon: Globe,
-      stat: "Trusted by 45,000+ Enterprises",
-      cta: "Explore Multi-Carrier",
-      image: "https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=1200&q=80"
+      cta: 'Open Dispatch Portal',
+      image: 'https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=1200&q=80'
     }
   ];
 
-  // Auto-play slider
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [slides.length]);
+  const current = modes[activeMode];
+  const ModeIcon = current.icon;
 
   const handleTrackSubmit = (e) => {
     e.preventDefault();
@@ -62,147 +65,153 @@ export default function HeroSlider({ lang }) {
     }
   };
 
-  const slide = slides[currentSlide];
-  const IconComponent = slide.icon;
-
   return (
-    <section className="relative pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
-      {/* Active Solid Slide Background */}
-      <div className={`absolute inset-0 transition-colors duration-700 ${slide.bgClass}`}></div>
-
-      {/* Decorative Solid Grid Layout Pattern */}
-      <div className="absolute inset-0 opacity-10 bg-[radial-[#FFFFFF]_[1px],transparent_1px] [background-size:24px_24px]"></div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section className="pt-8 pb-14 lg:pt-12 lg:pb-20 border-b border-[#E2E6DF] dark:border-[#1E463F] bg-[#F6F7F4] dark:bg-[#081210]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           
-          {/* Left Text Content */}
-          <div className="lg:col-span-7 space-y-6 text-white animate-slide">
-            
-            {/* Top Accent Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF6B00] text-white text-xs font-bold uppercase tracking-wider shadow-md">
-              <IconComponent className="w-4 h-4 text-white" />
-              <span>{slide.accentBadge}</span>
+          {/* Left Editorial & Tracking Column */}
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-8 py-2">
+            <div className="space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0D2622] text-[#10B981] text-[11px] font-bold uppercase tracking-widest">
+                <Radio className="w-3.5 h-3.5" />
+                <span>{current.badge}</span>
+              </div>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-black tracking-tight leading-[1.06] font-display text-[#0D2622] dark:text-white">
+                {current.title}
+              </h1>
+
+              <p className="text-base sm:text-lg text-slate-600 dark:text-emerald-100/75 max-w-2xl leading-relaxed">
+                {current.subtitle}
+              </p>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] font-display text-white">
-              {slide.title}
-            </h1>
-
-            {/* Subtitle */}
-            <p className="text-lg sm:text-xl text-slate-200 font-normal max-w-2xl leading-relaxed">
-              {slide.subtitle}
-            </p>
-
-            {/* Quick Live Tracking Search Bar (Embedded in Hero) */}
-            <div className="pt-2">
-              <form onSubmit={handleTrackSubmit} className="bg-white rounded-2xl p-2 sm:p-2.5 shadow-2xl flex flex-col sm:flex-row items-center gap-2 max-w-2xl border-2 border-[#FF6B00]/40">
-                <div className="flex items-center gap-3 px-3 py-2 w-full text-slate-800">
-                  <Search className="w-5 h-5 text-[#FF6B00] shrink-0" />
+            {/* Solid Framed Tracking Input */}
+            <div className="space-y-3">
+              <form
+                onSubmit={handleTrackSubmit}
+                className="bg-white dark:bg-[#0D2622] rounded-2xl p-2 border-2 border-[#0D2622] dark:border-[#10B981] shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
+              >
+                <div className="flex items-center gap-3 px-3 py-2 flex-1">
+                  <Search className="w-5 h-5 text-[#059669] dark:text-[#10B981] shrink-0" />
                   <input
                     type="text"
                     value={trackingInput}
                     onChange={(e) => setTrackingInput(e.target.value)}
                     placeholder={t.trackPlaceholder}
-                    className="w-full text-sm font-semibold bg-transparent border-none focus:outline-none text-slate-900 placeholder:text-slate-400 placeholder:font-normal"
+                    className="w-full text-sm font-mono font-semibold bg-transparent border-none focus:outline-none text-[#0D2622] dark:text-white placeholder:text-slate-400 placeholder:font-sans"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05D00] text-white text-sm font-bold shadow-lg shadow-orange-500/30 whitespace-nowrap transition-all duration-200 flex items-center justify-center gap-2"
+                  className="px-7 py-3.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-sm font-bold whitespace-nowrap transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>{t.trackBtn}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </form>
-              <div className="mt-2.5 flex items-center gap-3 text-xs text-slate-300 font-medium px-2">
-                <span>Sample Tracking:</span>
-                <button onClick={() => setTrackingInput('SL-9842104-US')} className="underline hover:text-[#FF6B00] transition-colors">SL-9842104-US</button>
-                <span>•</span>
-                <button onClick={() => setTrackingInput('SL-7734192-EU')} className="underline hover:text-[#FF6B00] transition-colors">SL-7734192-EU</button>
+
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-emerald-200/70 px-1">
+                <span className="font-semibold">Quick Sample:</span>
+                <button
+                  type="button"
+                  onClick={() => setTrackingInput('SL-9842104-US')}
+                  className="px-2.5 py-1 rounded-md bg-white dark:bg-[#0D2622] border border-[#DCE2D9] dark:border-[#1E463F] font-mono text-[11px] font-semibold text-[#0D2622] dark:text-[#10B981] hover:border-[#059669] transition-colors cursor-pointer"
+                >
+                  SL-9842104-US
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTrackingInput('SL-7734192-EU')}
+                  className="px-2.5 py-1 rounded-md bg-white dark:bg-[#0D2622] border border-[#DCE2D9] dark:border-[#1E463F] font-mono text-[11px] font-semibold text-[#0D2622] dark:text-[#10B981] hover:border-[#059669] transition-colors cursor-pointer"
+                >
+                  SL-7734192-EU
+                </button>
               </div>
             </div>
 
-            {/* Highlights Bar */}
-            <div className="pt-4 grid grid-cols-3 gap-4 border-t border-slate-700/50">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-[#FF6B00]" />
-                <span className="text-xs font-semibold text-slate-200">Insurance Included</span>
+            {/* Trust Highlights Row */}
+            <div className="grid grid-cols-3 gap-4 pt-4 border-t border-[#E2E6DF] dark:border-[#1E463F]">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[#E6F4EF] dark:bg-[#153832] flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-4 h-4 text-[#059669] dark:text-[#10B981]" />
+                </div>
+                <span className="text-xs font-bold text-[#0D2622] dark:text-emerald-50">Insured Cargo</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-5 h-5 text-[#FF6B00]" />
-                <span className="text-xs font-semibold text-slate-200">24/7 Live GPS</span>
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[#E6F4EF] dark:bg-[#153832] flex items-center justify-center shrink-0">
+                  <Clock className="w-4 h-4 text-[#059669] dark:text-[#10B981]" />
+                </div>
+                <span className="text-xs font-bold text-[#0D2622] dark:text-emerald-50">24/7 Telemetry</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Award className="w-5 h-5 text-[#FF6B00]" />
-                <span className="text-xs font-semibold text-slate-200">Customs Cleared</span>
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[#E6F4EF] dark:bg-[#153832] flex items-center justify-center shrink-0">
+                  <Award className="w-4 h-4 text-[#059669] dark:text-[#10B981]" />
+                </div>
+                <span className="text-xs font-bold text-[#0D2622] dark:text-emerald-50">Customs Cleared</span>
               </div>
             </div>
-
           </div>
 
-          {/* Right Image Showcase Card */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20">
-              <img
-                src={slide.image}
-                alt={slide.title}
-                className="w-full h-[380px] sm:h-[450px] object-cover transform hover:scale-105 transition-transform duration-700"
-              />
-              
-              {/* Overlay Stat Pill */}
-              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-[#0F2C59]/90 backdrop-blur-md border border-white/20 text-white flex items-center justify-between shadow-xl">
-                <div>
-                  <p className="text-xs text-slate-300 font-semibold uppercase tracking-wider">Performance Verified</p>
-                  <p className="text-sm font-bold text-white mt-0.5">{slide.stat}</p>
-                </div>
-                <div className="w-10 h-10 rounded-full bg-[#FF6B00] flex items-center justify-center text-white font-bold">
-                  <ArrowRight className="w-5 h-5" />
+          {/* Right Solid Dark Command Showcase Card */}
+          <div className="lg:col-span-5">
+            <div className="h-full rounded-3xl bg-[#0D2622] text-white p-5 sm:p-6 border border-[#1E463F] shadow-xl flex flex-col justify-between space-y-5">
+              {/* Mode Switcher Tabs */}
+              <div className="grid grid-cols-3 gap-1.5 bg-[#081916] p-1 rounded-xl border border-[#1E463F]">
+                {modes.map((m, idx) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setActiveMode(idx)}
+                    className={`py-2 px-2 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                      activeMode === idx
+                        ? 'bg-[#10B981] text-[#081916]'
+                        : 'text-emerald-100/70 hover:text-white'
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Image Frame */}
+              <div className="relative rounded-2xl overflow-hidden border border-[#1E463F] h-56 sm:h-64">
+                <img
+                  src={current.image}
+                  alt={current.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute top-3 left-3 px-3 py-1 rounded-lg bg-[#081916]/90 border border-[#1E463F] text-[11px] font-mono font-bold text-[#10B981] flex items-center gap-1.5">
+                  <ModeIcon className="w-3.5 h-3.5" />
+                  <span>{current.route}</span>
                 </div>
               </div>
+
+              {/* Live Telemetry Readout */}
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-3.5 rounded-xl bg-[#081916] border border-[#1E463F]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-200/60">{current.statLabel}</p>
+                  <p className="text-xl font-black font-display text-[#10B981] mt-0.5">{current.statValue}</p>
+                </div>
+                <div className="p-3.5 rounded-xl bg-[#081916] border border-[#1E463F]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-200/60">Transit Window</p>
+                  <p className="text-base font-bold font-mono text-white mt-1">{current.eta}</p>
+                </div>
+              </div>
+
+              {/* Card CTA */}
+              <Link
+                to="/dashboard"
+                className="w-full py-3.5 px-5 rounded-xl bg-[#10B981] hover:bg-emerald-400 text-[#081916] font-extrabold text-sm flex items-center justify-between transition-colors"
+              >
+                <span>{current.cta}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
 
         </div>
-
-        {/* Slide Controls & Dots */}
-        <div className="mt-12 flex items-center justify-between">
-          
-          {/* Slide Indicators */}
-          <div className="flex items-center space-x-2">
-            {slides.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setCurrentSlide(idx)}
-                className={`h-2.5 rounded-full transition-all duration-300 ${
-                  currentSlide === idx ? 'w-10 bg-[#FF6B00]' : 'w-2.5 bg-white/40 hover:bg-white/70'
-                }`}
-                title={`Go to slide ${idx + 1}`}
-              />
-            ))}
-          </div>
-
-          {/* Navigation Arrows */}
-          <div className="flex items-center space-x-3">
-            <button
-              onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
-              className="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
-              title="Previous Slide"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
-              className="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
-              title="Next Slide"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-
-        </div>
-
       </div>
     </section>
   );

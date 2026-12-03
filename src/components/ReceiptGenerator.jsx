@@ -41,9 +41,9 @@ export default function ReceiptGenerator({ shipment, onClose }) {
       <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-700 my-6 print-modal-card flex flex-col max-h-[92vh]">
         
         {/* Header with Title and Prominent Close Button */}
-        <div className="flex-shrink-0 bg-[#0F2C59] text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-700 shadow-sm print-controls-bar">
+        <div className="flex-shrink-0 bg-[#0D2622] text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-700 shadow-sm print-controls-bar">
           <div className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-[#FF6B00]" />
+            <FileText className="w-5 h-5 text-[#059669]" />
             <h3 className="font-bold text-sm">Payment Receipt & Invoice Preview</h3>
           </div>
           <button
@@ -64,9 +64,9 @@ export default function ReceiptGenerator({ shipment, onClose }) {
             {/* Top Brand Header */}
             <div className="flex justify-between items-start border-b border-slate-200 pb-4">
               <div>
-                <h1 className="text-xl font-black text-[#0F2C59] font-display">SWIFT LINE EXPRESS</h1>
+                <h1 className="text-xl font-black text-[#0D2622] font-display">SWIFT LANE EXPRESS</h1>
                 <p className="text-slate-500 text-[10px]">742 Fifth Avenue, Suite 12, New York, NY 10019</p>
-                <p className="text-slate-500 text-[10px]">Tax ID: US-9948210-SL | support@myswiftline.com</p>
+                <p className="text-slate-500 text-[10px]">Tax ID: US-9948210-SL | support@goswiftlane.com</p>
               </div>
               <div className="text-right">
                 <span className="inline-block bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">
@@ -87,11 +87,11 @@ export default function ReceiptGenerator({ shipment, onClose }) {
               </div>
               <div>
                 <span className="font-bold text-slate-400 uppercase text-[9px] block mb-0.5">Shipment Summary:</span>
-                <p className="font-bold text-slate-900">Tracking: <span className="text-[#FF6B00]">{shipment.tracking_number}</span></p>
-                <p className="text-slate-700 font-semibold">Carrier: <span className="text-[#0F2C59] font-bold">{shipment.courier_partner || 'Swift Line Express'}</span></p>
+                <p className="font-bold text-slate-900">Tracking: <span className="text-[#059669]">{shipment.tracking_number}</span></p>
+                <p className="text-slate-700 font-semibold">Carrier: <span className="text-[#0D2622] font-bold">{shipment.courier_partner || 'Swift Lane Express'}</span></p>
                 <p className="text-slate-600">{shipment.weight_kg} kg ➔ {shipment.recipient_country}</p>
                 <p className="text-slate-900 font-bold mt-1">
-                  Declared Value: <span className="text-[#0F2C59] font-mono">${Number(declaredValue).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD</span>
+                  Declared Value: <span className="text-[#0D2622] font-mono">${Number(declaredValue).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD</span>
                 </p>
               </div>
             </div>
@@ -112,12 +112,12 @@ export default function ReceiptGenerator({ shipment, onClose }) {
                     <span className="block text-[9px] text-slate-500 font-normal">Airway Bill customs declaration matching label</span>
                   </td>
                   <td className="py-2.5 text-center font-mono">1 Consignment</td>
-                  <td className="py-2.5 text-right font-bold text-[#0F2C59]">${declaredValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                  <td className="py-2.5 text-right font-bold text-[#0D2622]">${declaredValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                 </tr>
                 <tr>
                   <td className="py-2">
                     Standard Priority Base Freight ({weight} kg)
-                    <span className="block text-[9px] text-slate-500">Carrier: {shipment.courier_partner || 'Swift Line Express'}</span>
+                    <span className="block text-[9px] text-slate-500">Carrier: {shipment.courier_partner || 'Swift Lane Express'}</span>
                   </td>
                   <td className="py-2 text-center">{shipment.service_type || 'EXPRESS AIR'}</td>
                   <td className="py-2 text-right">${baseCost.toFixed(2)}</td>
@@ -138,11 +138,11 @@ export default function ReceiptGenerator({ shipment, onClose }) {
               <tfoot>
                 <tr className="border-t border-slate-300 font-semibold text-slate-600">
                   <td colSpan="2" className="pt-2 text-right text-[10px]">TOTAL DECLARED SHIPMENT VALUE:</td>
-                  <td className="pt-2 text-right text-xs text-[#0F2C59] font-bold">${declaredValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD</td>
+                  <td className="pt-2 text-right text-xs text-[#0D2622] font-bold">${declaredValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD</td>
                 </tr>
                 <tr className="border-t-2 border-slate-900 font-black">
                   <td colSpan="2" className="pt-2.5 text-right">TOTAL INVOICE & FREIGHT PAID:</td>
-                  <td className="pt-2.5 text-right text-base text-[#FF6B00]">${totalCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD</td>
+                  <td className="pt-2.5 text-right text-base text-[#059669]">${totalCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD</td>
                 </tr>
               </tfoot>
             </table>
@@ -158,7 +158,7 @@ export default function ReceiptGenerator({ shipment, onClose }) {
 
             {/* Footer note */}
             <div className="pt-3 text-center text-slate-400 text-[9px] border-t border-slate-100">
-              Thank you for shipping with Swift Line Worldwide Courier. Support: support@myswiftline.com.
+              Thank you for shipping with Swift Lane Global Logistics. Support: support@goswiftlane.com.
             </div>
 
           </div>
@@ -176,7 +176,7 @@ export default function ReceiptGenerator({ shipment, onClose }) {
           <button
             type="button"
             onClick={handlePrint}
-            className="px-6 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05D00] active:scale-95 text-white text-sm font-bold flex items-center gap-2 shadow-lg hover:shadow-orange-500/20 transition-all cursor-pointer"
+            className="px-6 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] active:scale-95 text-white text-sm font-bold flex items-center gap-2 shadow-lg hover:shadow-emerald-600/20 transition-all cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>Print Invoice</span>

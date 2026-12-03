@@ -14,7 +14,7 @@ export default function AIChatWidget() {
     {
       id: 1,
       sender: 'bot',
-      text: "👋 Hi! I am Swift Line AI Assistant. How can I help you today? You can ask me about live package tracking (e.g. `SL-9842104-US`), shipping rates, or courier partners!",
+      text: "👋 Hi! I am Swift Lane AI Assistant. How can I help you today? You can ask me about live package tracking (e.g. `SL-9842104-US`), shipping rates, or courier partners!",
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -106,10 +106,10 @@ export default function AIChatWidget() {
       <div className="fixed bottom-6 right-6 z-50 print:hidden no-print">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="relative p-4 rounded-2xl bg-[#0F2C59] text-white shadow-2xl hover:bg-[#1E40AF] transition-all transform hover:scale-105 active:scale-95 border-2 border-[#FF6B00] glow-orange flex items-center gap-2 group"
-          title="Swift Line AI Assistant"
+          className="relative p-4 rounded-2xl bg-[#0D2622] text-white shadow-2xl hover:bg-[#1E40AF] transition-all transform hover:scale-105 active:scale-95 border-2 border-[#059669] glow-orange flex items-center gap-2 group"
+          title="Swift Lane AI Assistant"
         >
-          <Bot className="w-6 h-6 text-[#FF6B00]" />
+          <Bot className="w-6 h-6 text-[#059669]" />
           <span className="hidden sm:inline font-bold text-xs pr-1">AI Assistant</span>
           <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-slate-900" />
         </button>
@@ -120,14 +120,14 @@ export default function AIChatWidget() {
         <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[380px] h-[520px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-slide">
           
           {/* Header */}
-          <div className="bg-[#0F2C59] text-white p-4 flex items-center justify-between">
+          <div className="bg-[#0D2622] text-white p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-[#FF6B00] text-white">
+              <div className="p-2 rounded-xl bg-[#059669] text-white">
                 <Bot className="w-5 h-5" />
               </div>
               <div>
                 <h4 className="font-extrabold text-sm font-display flex items-center gap-1.5">
-                  Swift Line AI Assistant
+                  Swift Lane AI Assistant
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                 </h4>
                 <span className="text-[10px] text-slate-300">Live GPS & SMTP Integrated</span>
@@ -140,7 +140,7 @@ export default function AIChatWidget() {
                 className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800"
                 title="Email Chat Transcript"
               >
-                <Mail className="w-4 h-4 text-[#FF6B00]" />
+                <Mail className="w-4 h-4 text-[#059669]" />
               </button>
               <button
                 onClick={() => setIsOpen(false)}
@@ -172,11 +172,11 @@ export default function AIChatWidget() {
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 text-white text-xs border border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 text-white text-xs border border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#059669]"
                   />
                   <button
                     type="submit"
-                    className="w-full py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05D00] text-white font-bold text-xs shadow"
+                    className="w-full py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs shadow"
                   >
                     Send Email Transcript
                   </button>
@@ -193,14 +193,14 @@ export default function AIChatWidget() {
                 className={`flex gap-2 ${m.sender === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 {m.sender === 'bot' && (
-                  <div className="w-7 h-7 rounded-full bg-[#0F2C59] text-[#FF6B00] flex items-center justify-center shrink-0 mt-1">
+                  <div className="w-7 h-7 rounded-full bg-[#0D2622] text-[#059669] flex items-center justify-center shrink-0 mt-1">
                     <Bot className="w-4 h-4" />
                   </div>
                 )}
                 
                 <div className={`max-w-[80%] rounded-2xl p-3 text-xs leading-relaxed ${
                   m.sender === 'user'
-                    ? 'bg-[#FF6B00] text-white font-medium rounded-br-none shadow'
+                    ? 'bg-[#059669] text-white font-medium rounded-br-none shadow'
                     : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-bl-none border border-slate-200 dark:border-slate-700 shadow-sm'
                 }`}>
                   <p className="whitespace-pre-wrap">{m.text}</p>
@@ -212,7 +212,7 @@ export default function AIChatWidget() {
             ))}
             {loading && (
               <div className="flex items-center gap-2 text-xs text-slate-400">
-                <Bot className="w-4 h-4 animate-spin text-[#FF6B00]" />
+                <Bot className="w-4 h-4 animate-spin text-[#059669]" />
                 <span>AI processing response...</span>
               </div>
             )}
@@ -226,12 +226,12 @@ export default function AIChatWidget() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask AI or type SL-9842104-US..."
-              className="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+              className="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#059669]"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="p-2.5 rounded-xl bg-[#FF6B00] text-white hover:bg-[#E05D00] disabled:opacity-50 transition-colors"
+              className="p-2.5 rounded-xl bg-[#059669] text-white hover:bg-[#047857] disabled:opacity-50 transition-colors"
             >
               <Send className="w-4 h-4" />
             </button>

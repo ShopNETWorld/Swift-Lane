@@ -48,10 +48,10 @@ export const translations = {
 
     // About Us
     aboutTag: "Established 2011 • 15 Years of Excellence",
-    aboutTitle: "The Swift Line Legacy & Global Network",
+    aboutTitle: "The Swift Lane Legacy & Global Network",
     aboutSubtitle: "The company was founded in 2011 with a single vision: to redefine international express courier delivery through speed, transparency, and advanced satellite tracking.",
-    aboutHistoryP1: "Founded in 2011 in New York, Swift Line Worldwide Courier began as a specialized regional express courier for financial and medical sectors. Within five years, relentless dedication to precision propelled our expansion across European and Asian transit corridors.",
-    aboutHistoryP2: "Today, Swift Line operates a hybrid multi-carrier logistics network across 220+ countries and territories. In partnership with global giants like DHL, FedEx, UPS, and Maersk, we manage over 4.8 million parcels annually with automated customs clearance, real-time telemetry, and end-to-end chain of custody.",
+    aboutHistoryP1: "Founded in 2011 in New York, Swift Lane Global Logistics began as a specialized regional express courier for financial and medical sectors. Within five years, relentless dedication to precision propelled our expansion across European and Asian transit corridors.",
+    aboutHistoryP2: "Today, Swift Lane operates a hybrid multi-carrier logistics network across 220+ countries and territories. In partnership with global giants like DHL, FedEx, UPS, and Maersk, we manage over 4.8 million parcels annually with automated customs clearance, real-time telemetry, and end-to-end chain of custody.",
     aboutValuesTitle: "Our Core Operating Principles",
     valSpeed: "Unmatched Velocity",
     valSpeedDesc: "Optimized flight routes and automated sorting reduce international transit times by up to 35%.",
@@ -68,29 +68,29 @@ export const translations = {
     // Testimonials
     testiTag: "Trusted by Global Leaders",
     testiTitle: "Client Testimonials & Corporate Reviews",
-    testiSubtitle: "Discover how Fortune 500 enterprises, e-commerce retailers, and international traders rely on Swift Line daily.",
-    testi1Quote: "Swift Line transformed our European medical distribution. Their priority customs clearance saved us countless hours, and live GPS tracking gives our hospital partners total peace of mind.",
+    testiSubtitle: "Discover how Fortune 500 enterprises, e-commerce retailers, and international traders rely on Swift Lane daily.",
+    testi1Quote: "Swift Lane transformed our European medical distribution. Their priority customs clearance saved us countless hours, and live GPS tracking gives our hospital partners total peace of mind.",
     testi1Author: "Dr. Elena Rostova",
     testi1Role: "Director of Supply Chain, BioVance Pharma (Switzerland)",
-    testi2Quote: "Shipping high-value luxury timepieces across Asia and North America requires absolute trust. Swift Line's automated barcode tracking and instant PDF receipts have kept our loss rate at exactly zero.",
+    testi2Quote: "Shipping high-value luxury timepieces across Asia and North America requires absolute trust. Swift Lane's automated barcode tracking and instant PDF receipts have kept our loss rate at exactly zero.",
     testi2Author: "Marcus Chen",
     testi2Role: "Chief Operations Officer, ChronoLux Global (Singapore)",
     testi3Quote: "Their hybrid courier network seamlessly combines air express and ground delivery. Rate calculations are transparent, customer support is instantaneous, and packages always arrive ahead of schedule.",
     testi3Author: "Sarah Jenkins",
     testi3Role: "Logistics Lead, Apex Industrial Hardware (USA)",
-    verifiedShipment: "Verified Swift Line Client",
+    verifiedShipment: "Verified Swift Lane Client",
 
     // FAQ / Q&A
     faqTag: "Got Questions? We Have Answers",
     faqTitle: "Frequently Asked Questions (Q&A)",
     faqSubtitle: "Everything you need to know about international shipping, customs duties, insurance, and tracking.",
     faqSearchPlaceholder: "Search questions (e.g. customs, delivery time, tracking)...",
-    q1: "How does Swift Line live satellite tracking work?",
+    q1: "How does Swift Lane live satellite tracking work?",
     a1: "Every shipment is registered with an international barcode and GPS telemetry tag. Our automated system scans the package at every hub, customs checkpoint, and delivery vehicle, updating your status timeline in real-time.",
     q2: "What is the typical delivery timeframe for international air express?",
     a2: "Our Priority Air Express delivers within 1 to 3 business days between major metropolitan hubs worldwide. Standard air delivery takes 3 to 5 business days, while ocean freight takes 10 to 18 days depending on port distances.",
     q3: "How does customs clearance and duty brokerage work?",
-    a3: "Swift Line handles full electronic customs declaration (EDI). In most destination countries, duty clearance is pre-processed while the cargo is still in flight, ensuring zero hold times upon airport arrival.",
+    a3: "Swift Lane handles full electronic customs declaration (EDI). In most destination countries, duty clearance is pre-processed while the cargo is still in flight, ensuring zero hold times upon airport arrival.",
     q4: "What items are restricted or prohibited from international shipment?",
     a4: "Prohibited items include hazardous flammables, unregistered firearms, perishable foods without refrigeration certificates, and counterfeit goods. High-value electronics, jewelry, and legal pharmaceuticals are accepted with required documentation.",
     q5: "What insurance and loss guarantees are provided?",
@@ -113,7 +113,7 @@ export const translations = {
     quickLinks: "Quick Navigation",
     integratedCarriers: "Integrated Couriers",
     securityCompliance: "Security & Compliance",
-    rightsReserved: "All rights reserved. https://myswiftline.com"
+    rightsReserved: "All rights reserved. https://goswiftlane.com"
   },
 
   es: {
@@ -165,10 +165,10 @@ export const translations = {
 
     // About Us
     aboutTag: "Fundada en 2011 • 15 Años de Excelencia",
-    aboutTitle: "El Legado y la Red Global de Swift Line",
+    aboutTitle: "El Legado y la Red Global de Swift Lane",
     aboutSubtitle: "La empresa fue fundada en 2011 con una visión clara: redefinir el envío express internacional mediante rapidez, transparencia y rastreo satelital avanzado.",
-    aboutHistoryP1: "Fundada en 2011 en Nueva York, Swift Line Worldwide Courier comenzó como un servicio de mensajería regional especializado para los sectores financiero y médico. En cinco años, nuestra dedicación impulsó la expansión en Europa y Asia.",
-    aboutHistoryP2: "Hoy en día, Swift Line opera una red logística en más de 220 países y territorios, gestionando más de 4.8 millones de paquetes al año en alianza con líderes como DHL, FedEx, UPS y Maersk.",
+    aboutHistoryP1: "Fundada en 2011 en Nueva York, Swift Lane Global Logistics comenzó como un servicio de mensajería regional especializado para los sectores financiero y médico. En cinco años, nuestra dedicación impulsó la expansión en Europa y Asia.",
+    aboutHistoryP2: "Hoy en día, Swift Lane opera una red logística en más de 220 países y territorios, gestionando más de 4.8 millones de paquetes al año en alianza con líderes como DHL, FedEx, UPS y Maersk.",
     aboutValuesTitle: "Nuestros Principios Fundamentales",
     valSpeed: "Velocidad Incomparable",
     valSpeedDesc: "Rutas optimizadas que reducen los tiempos de tránsito internacional hasta un 35%.",
@@ -185,8 +185,8 @@ export const translations = {
     // Testimonials
     testiTag: "Respaldado por Líderes Mundiales",
     testiTitle: "Testimonios y Reseñas Corporativas",
-    testiSubtitle: "Descubra cómo empresas del Fortune 500 y comercios globales confían en Swift Line todos los días.",
-    testi1Quote: "Swift Line transformó nuestra distribución médica europea. El despacho aduanero prioritario nos ahorró días y el rastreo GPS en vivo brinda total tranquilidad a nuestros hospitales.",
+    testiSubtitle: "Descubra cómo empresas del Fortune 500 y comercios globales confían en Swift Lane todos los días.",
+    testi1Quote: "Swift Lane transformó nuestra distribución médica europea. El despacho aduanero prioritario nos ahorró días y el rastreo GPS en vivo brinda total tranquilidad a nuestros hospitales.",
     testi1Author: "Dra. Elena Rostova",
     testi1Role: "Directora de Cadena de Suministro, BioVance Pharma (Suiza)",
     testi2Quote: "Enviar relojes de alta gama entre Asia y Norteamérica requiere máxima seguridad. El código de barras y los recibos oficiales en PDF han mantenido nuestra tasa de pérdida en cero.",
@@ -195,14 +195,14 @@ export const translations = {
     testi3Quote: "Su red híbrida combina aéreo y terrestre de manera impecable. El cálculo de tarifas es transparente y las entregas siempre llegan antes de lo previsto.",
     testi3Author: "Sarah Jenkins",
     testi3Role: "Líder de Logística, Apex Industrial Hardware (EE. UU.)",
-    verifiedShipment: "Cliente Verificado de Swift Line",
+    verifiedShipment: "Cliente Verificado de Swift Lane",
 
     // FAQ / Q&A
     faqTag: "¿Tiene Preguntas? Aquí Están las Respuestas",
     faqTitle: "Preguntas Frecuentes (Q&A)",
     faqSubtitle: "Todo lo que necesita saber sobre envíos internacionales, aranceles, seguros y rastreo.",
     faqSearchPlaceholder: "Buscar preguntas (ej. aduanas, tiempos, seguros)...",
-    q1: "¿Cómo funciona el rastreo satelital en vivo de Swift Line?",
+    q1: "¿Cómo funciona el rastreo satelital en vivo de Swift Lane?",
     a1: "Cada envío recibe una etiqueta con código de barras y telemetría GPS. Se escanea en cada punto de control y vehículo de reparto, actualizando el estado en tiempo real.",
     q2: "¿Cuál es el tiempo de entrega del servicio aéreo expreso?",
     a2: "El servicio Aéreo Prioritario entrega en 1 a 3 días hábiles entre las principales metrópolis mundiales. El estándar tarda entre 3 y 5 días y el marítimo entre 10 y 18 días.",
@@ -230,7 +230,7 @@ export const translations = {
     quickLinks: "Navegación Rápida",
     integratedCarriers: "Transportistas Integrados",
     securityCompliance: "Seguridad y Cumplimiento",
-    rightsReserved: "Todos los derechos reservados. https://myswiftline.com"
+    rightsReserved: "Todos los derechos reservados. https://goswiftlane.com"
   },
 
   fr: {
@@ -282,10 +282,10 @@ export const translations = {
 
     // About Us
     aboutTag: "Fondée en 2011 • 15 Ans d'Excellence",
-    aboutTitle: "L'Histoire et le Réseau Mondial Swift Line",
+    aboutTitle: "L'Histoire et le Réseau Mondial Swift Lane",
     aboutSubtitle: "L'entreprise a été fondée en 2011 avec un objectif clair : redéfinir la livraison express internationale grâce à la rapidité, la transparence et le suivi satellite de pointe.",
-    aboutHistoryP1: "Fondée en 2011 à New York, Swift Line a débuté comme messagerie régionale spécialisée dans les secteurs bancaire et pharmaceutique. En cinq ans, notre exigence a permis d'étendre nos liaisons vers l'Europe et l'Asie.",
-    aboutHistoryP2: "Aujourd'hui, Swift Line exploite un réseau couvrant plus de 220 pays et territoires, traitant plus de 4,8 millions de colis par an en synergie avec DHL, FedEx, UPS et Maersk.",
+    aboutHistoryP1: "Fondée en 2011 à New York, Swift Lane a débuté comme messagerie régionale spécialisée dans les secteurs bancaire et pharmaceutique. En cinq ans, notre exigence a permis d'étendre nos liaisons vers l'Europe et l'Asie.",
+    aboutHistoryP2: "Aujourd'hui, Swift Lane exploite un réseau couvrant plus de 220 pays et territoires, traitant plus de 4,8 millions de colis par an en synergie avec DHL, FedEx, UPS et Maersk.",
     aboutValuesTitle: "Nos Principes Directeurs",
     valSpeed: "Vitesse Exceptionnelle",
     valSpeedDesc: "Des corridors optimisés réduisant les délais de transit mondial jusqu'à 35%.",
@@ -302,8 +302,8 @@ export const translations = {
     // Testimonials
     testiTag: "Approuvé par les Leaders Mondiaux",
     testiTitle: "Témoignages & Avis d'Entreprises",
-    testiSubtitle: "Découvrez comment les multinationales et boutiques mondiales s'appuient sur Swift Line.",
-    testi1Quote: "Swift Line a révolutionné notre logistique médicale en Europe. Le dédouanement prioritaire nous a fait gagner un temps précieux et le suivi GPS rassure nos hôpitaux.",
+    testiSubtitle: "Découvrez comment les multinationales et boutiques mondiales s'appuient sur Swift Lane.",
+    testi1Quote: "Swift Lane a révolutionné notre logistique médicale en Europe. Le dédouanement prioritaire nous a fait gagner un temps précieux et le suivi GPS rassure nos hôpitaux.",
     testi1Author: "Dr. Elena Rostova",
     testi1Role: "Directrice Supply Chain, BioVance Pharma (Suisse)",
     testi2Quote: "Expédier des pièces d'horlogerie de luxe à travers le monde exige une sécurité absolue. Les reçus PDF instantanés et le suivi ont maintenu notre taux de perte à zéro.",
@@ -312,14 +312,14 @@ export const translations = {
     testi3Quote: "Leur réseau hybride combine le fret aérien et routier avec une efficacité remarquable. Les tarifs sont transparents et les livraisons arrivent toujours en avance.",
     testi3Author: "Sarah Jenkins",
     testi3Role: "Responsable Logistique, Apex Industrial Hardware (USA)",
-    verifiedShipment: "Client Vérifié Swift Line",
+    verifiedShipment: "Client Vérifié Swift Lane",
 
     // FAQ / Q&A
     faqTag: "Des Questions ? Nos Réponses",
     faqTitle: "Foire Aux Questions (Q&A)",
     faqSubtitle: "Tout savoir sur les expéditions internationales, le dédouanement, les assurances et le suivi.",
     faqSearchPlaceholder: "Rechercher une question (ex: douanes, délais, assurance)...",
-    q1: "Comment fonctionne le suivi satellite en direct de Swift Line ?",
+    q1: "Comment fonctionne le suivi satellite en direct de Swift Lane ?",
     a1: "Chaque expédition reçoit une étiquette code-barres et une puce de télémétrie GPS. Elle est scannée à chaque étape, mettant à jour la frise chronologique en temps réel.",
     q2: "Quel est le délai de livraison pour l'express aérien ?",
     a2: "L'Aérien Prioritaire livre en 1 à 3 jours ouvrés entre les grandes métropoles mondiales. Le standard prend de 3 à 5 jours et le maritime de 10 à 18 jours.",
@@ -347,7 +347,7 @@ export const translations = {
     quickLinks: "Navigation Rapide",
     integratedCarriers: "Transporteurs Partenaires",
     securityCompliance: "Sécurité & Conformité",
-    rightsReserved: "Tous droits réservés. https://myswiftline.com"
+    rightsReserved: "Tous droits réservés. https://goswiftlane.com"
   },
 
   de: {
@@ -399,10 +399,10 @@ export const translations = {
 
     // About Us
     aboutTag: "Gegründet 2011 • 15 Jahre Exzellenz",
-    aboutTitle: "Die Geschichte & das weltweite Netzwerk von Swift Line",
+    aboutTitle: "Die Geschichte & das weltweite Netzwerk von Swift Lane",
     aboutSubtitle: "Das Unternehmen wurde 2011 mit einer klaren Vision gegründet: den internationalen Expressversand durch Schnelligkeit, Transparenz und modernste Satellitenortung neu zu definieren.",
-    aboutHistoryP1: "Swift Line Worldwide Courier wurde 2011 in New York gegründet und startete als spezialisierter regionaler Kurierdienst für den Finanz- und Medizinsektor. Durch unermüdliche Präzision expandierten wir innerhalb von fünf Jahren nach Europa und Asien.",
-    aboutHistoryP2: "Heute betreibt Swift Line ein weltweites Logistiknetzwerk in über 220 Ländern und Territorien. In Zusammenarbeit mit Partnern wie DHL, FedEx, UPS und Maersk bewegen wir jährlich über 4,8 Millionen Sendungen.",
+    aboutHistoryP1: "Swift Lane Global Logistics wurde 2011 in New York gegründet und startete als spezialisierter regionaler Kurierdienst für den Finanz- und Medizinsektor. Durch unermüdliche Präzision expandierten wir innerhalb von fünf Jahren nach Europa und Asien.",
+    aboutHistoryP2: "Heute betreibt Swift Lane ein weltweites Logistiknetzwerk in über 220 Ländern und Territorien. In Zusammenarbeit mit Partnern wie DHL, FedEx, UPS und Maersk bewegen wir jährlich über 4,8 Millionen Sendungen.",
     aboutValuesTitle: "Unsere Kernprinzipien",
     valSpeed: "Unübertroffene Schnelligkeit",
     valSpeedDesc: "Optimierte Flugrouten verkürzen internationale Laufzeiten um bis zu 35%.",
@@ -419,8 +419,8 @@ export const translations = {
     // Testimonials
     testiTag: "Weltweit Bewährt",
     testiTitle: "Kundenberichte & Unternehmensbewertungen",
-    testiSubtitle: "Erfahren Sie, warum Fortune-500-Konzerne und weltweite Händler täglich auf Swift Line vertrauen.",
-    testi1Quote: "Swift Line hat unsere medizinische Distribution in Europa revolutioniert. Die bevorzugte Zollabfertigung spart uns wertvolle Zeit und das Live-GPS-Tracking schafft volles Vertrauen bei unseren Kliniken.",
+    testiSubtitle: "Erfahren Sie, warum Fortune-500-Konzerne und weltweite Händler täglich auf Swift Lane vertrauen.",
+    testi1Quote: "Swift Lane hat unsere medizinische Distribution in Europa revolutioniert. Die bevorzugte Zollabfertigung spart uns wertvolle Zeit und das Live-GPS-Tracking schafft volles Vertrauen bei unseren Kliniken.",
     testi1Author: "Dr. Elena Rostova",
     testi1Role: "Leiterin Supply Chain, BioVance Pharma (Schweiz)",
     testi2Quote: "Der Transport von Luxusuhren erfordert höchste Sicherheit. Durch die automatischen Barcode-Scans und PDF-Quittungen liegt unsere Verlustquote seit Jahren bei exakt Null.",
@@ -429,14 +429,14 @@ export const translations = {
     testi3Quote: "Das Zusammenspiel aus Luft- und Bodenlogistik funktioniert einwandfrei. Die Tarifberechnung ist transparent und Sendungen kommen stets vor dem avisierten Termin an.",
     testi3Author: "Sarah Jenkins",
     testi3Role: "Logistikleitung, Apex Industrial Hardware (USA)",
-    verifiedShipment: "Verifizierter Swift Line Kunde",
+    verifiedShipment: "Verifizierter Swift Lane Kunde",
 
     // FAQ / Q&A
     faqTag: "Haben Sie Fragen? Wir haben Antworten",
     faqTitle: "Häufig gestellte Fragen (Q&A)",
     faqSubtitle: "Alles Wissenswerte über weltweiten Versand, Zollgebühren, Frachtversicherung und Sendungsverfolgung.",
     faqSearchPlaceholder: "Fragen durchsuchen (z.B. Zoll, Laufzeit, Versicherung)...",
-    q1: "Wie funktioniert die Echtzeit-Satellitenverfolgung von Swift Line?",
+    q1: "Wie funktioniert die Echtzeit-Satellitenverfolgung von Swift Lane?",
     a1: "Jede Sendung erhält ein Barcode-Label mit GPS-Telemetrie-ID. Das Paket wird an jedem Umschlagsort und Fahrzeug gescannt, sodass sich der Status sofort aktualisiert.",
     q2: "Wie lange dauert der internationale Expressversand per Flugzeug?",
     a2: "Priority Air Express liefert innerhalb von 1 bis 3 Werktagen zwischen wichtigen Metropolen weltweit. Standard-Luftfracht benötigt 3 bis 5 Tage, Seefracht 10 bis 18 Tage.",
@@ -464,7 +464,7 @@ export const translations = {
     quickLinks: "Schnellzugriff",
     integratedCarriers: "Integrierte Kuriere",
     securityCompliance: "Sicherheit & Richtlinien",
-    rightsReserved: "Alle Rechte vorbehalten. https://myswiftline.com"
+    rightsReserved: "Alle Rechte vorbehalten. https://goswiftlane.com"
   },
 
   ar: {
@@ -581,7 +581,7 @@ export const translations = {
     quickLinks: "روابط سريعة",
     integratedCarriers: "شركاء الشحن المعتمدون",
     securityCompliance: "الأمان والامتثال",
-    rightsReserved: "كافة الحقوق محفوظة. https://myswiftline.com"
+    rightsReserved: "كافة الحقوق محفوظة. https://goswiftlane.com"
   },
 
   zh: {
@@ -633,10 +633,10 @@ export const translations = {
 
     // About Us
     aboutTag: "创立于2011年 • 15载卓越品质",
-    aboutTitle: "Swift Line 发展历程与全球服务网络",
+    aboutTitle: "Swift Lane 发展历程与全球服务网络",
     aboutSubtitle: "公司成立于2011年，始终秉承以极速、透明和尖端卫星追踪重塑国际特快专递体验的使命。",
-    aboutHistoryP1: "Swift Line Worldwide Courier 于2011年在美国纽约创立，最初作为金融与医药领域的特急专线快递起步。凭借对时效与安全的严苛承诺，五年内业务迅速覆盖欧洲与亚洲主要通道。",
-    aboutHistoryP2: "如今，Swift Line 跨国网络覆盖全球220多个国家和地区，携手 DHL、FedEx、UPS 和马士基等战略伙伴，年处理国际包裹逾480万件，实现全流程智能报关与全程可控追踪。",
+    aboutHistoryP1: "Swift Lane Global Logistics 于2011年在美国纽约创立，最初作为金融与医药领域的特急专线快递起步。凭借对时效与安全的严苛承诺，五年内业务迅速覆盖欧洲与亚洲主要通道。",
+    aboutHistoryP2: "如今，Swift Lane 跨国网络覆盖全球220多个国家和地区，携手 DHL、FedEx、UPS 和马士基等战略伙伴，年处理国际包裹逾480万件，实现全流程智能报关与全程可控追踪。",
     aboutValuesTitle: "核心经营原则",
     valSpeed: "极速送达",
     valSpeedDesc: "依托航线算法优化，将国际转运时间缩短多达35%。",
@@ -653,8 +653,8 @@ export const translations = {
     // Testimonials
     testiTag: "跨国企业信赖之选",
     testiTitle: "客户评价与企业口碑",
-    testiSubtitle: "了解全球财富500强企业与知名跨境电商为何每天选择 Swift Line。",
-    testi1Quote: "Swift Line 彻底升级了我们在欧洲的医疗供应链。优先通关为我们挽救了宝贵的时间，实时的GPS卫星定位让合作医院倍感安心。",
+    testiSubtitle: "了解全球财富500强企业与知名跨境电商为何每天选择 Swift Lane。",
+    testi1Quote: "Swift Lane 彻底升级了我们在欧洲的医疗供应链。优先通关为我们挽救了宝贵的时间，实时的GPS卫星定位让合作医院倍感安心。",
     testi1Author: "Elena Rostova 博士",
     testi1Role: "供应链总监，BioVance Pharma (瑞士)",
     testi2Quote: "在亚洲与北美之间运送高档腕表需要绝对的安全保障。条形码追踪和即时PDF收据让我们的货物丢失率始终保持为零。",
@@ -663,14 +663,14 @@ export const translations = {
     testi3Quote: "他们的空陆多式联运网络无缝衔接。运费透明、无任何隐形杂费，货物每次都能准时甚至提前送达目的地。",
     testi3Author: "Sarah Jenkins",
     testi3Role: "物流主管，Apex Industrial Hardware (美国)",
-    verifiedShipment: "Swift Line 认证企业客户",
+    verifiedShipment: "Swift Lane 认证企业客户",
 
     // FAQ / Q&A
     faqTag: "疑问解答",
     faqTitle: "常见问题解答 (Q&A)",
     faqSubtitle: "关于国际快件、关税申报、货物保险与追踪查询的所有关键信息。",
     faqSearchPlaceholder: "搜索问题 (例如: 清关、送达时效、保险)...",
-    q1: "Swift Line 的实时卫星追踪系统是如何工作的？",
+    q1: "Swift Lane 的实时卫星追踪系统是如何工作的？",
     a1: "每个包裹在揽件时即绑定专属国际条形码和GPS遥测芯片。在各个中转枢纽、机场海关和派送车辆上均会即时扫描更新，在页面上呈现完整的动态时间线。",
     q2: "国际航空特快专递的常规时效是多久？",
     a2: "优先特快专递在全球主要大都市枢纽之间通常为1至3个工作日。标准航空专递为3至5个工作日，国际海运根据航线距离通常为10至18天。",
@@ -698,6 +698,6 @@ export const translations = {
     quickLinks: "快捷导航",
     integratedCarriers: "官方合作承运商",
     securityCompliance: "安全保障与合规",
-    rightsReserved: "版权所有。https://myswiftline.com"
+    rightsReserved: "版权所有。https://goswiftlane.com"
   }
 };

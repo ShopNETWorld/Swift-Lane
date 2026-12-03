@@ -27,7 +27,7 @@ export const globalLimiter = rateLimit({
   legacyHeaders: false,
   message: {
     status: 429,
-    error: 'Too many requests from this IP. Swift Line DDoS shield activated. Please try again later.'
+    error: 'Too many requests from this IP. Swift Lane DDoS shield activated. Please try again later.'
   },
   handler: (req, res, next, options) => {
     logSecurityEvent('DDoS_RATE_LIMIT_EXCEEDED', req, `Endpoint: ${req.originalUrl}`);
@@ -64,7 +64,7 @@ export function botProtectionMiddleware(req, res, next) {
   if (isSuspicious && !req.headers['authorization']) {
     logSecurityEvent('BOT_ATTEMPT_BLOCKED', req, `Blocked UA: ${userAgent}`);
     return res.status(403).json({
-      error: 'Access Denied by Swift Line Bot & Anti-Scraping Defense Shield.',
+      error: 'Access Denied by Swift Lane Bot & Anti-Scraping Defense Shield.',
       code: 'BOT_DETECTED'
     });
   }

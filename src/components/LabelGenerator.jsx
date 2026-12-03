@@ -42,9 +42,9 @@ export default function LabelGenerator({ shipment, onClose }) {
       <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-700 my-6 print-modal-card flex flex-col max-h-[92vh]">
         
         {/* Header with Title and Prominent Close Button */}
-        <div className="flex-shrink-0 bg-[#0F2C59] text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-700 shadow-sm print-controls-bar">
+        <div className="flex-shrink-0 bg-[#0D2622] text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-700 shadow-sm print-controls-bar">
           <div className="flex items-center gap-2">
-            <Barcode className="w-5 h-5 text-[#FF6B00]" />
+            <Barcode className="w-5 h-5 text-[#059669]" />
             <h3 className="font-bold text-sm">Shipping Label Preview</h3>
           </div>
           <button
@@ -69,9 +69,9 @@ export default function LabelGenerator({ shipment, onClose }) {
             {/* Header: Carrier Name & Service Class */}
             <div className="flex justify-between items-center border-b-2 border-black pb-2">
               <div>
-                <h2 className="font-black text-lg tracking-tight text-[#0F2C59]">SWIFT LINE EXPRESS</h2>
+                <h2 className="font-black text-lg tracking-tight text-[#0D2622]">SWIFT LANE EXPRESS</h2>
                 <p className="text-[9px] font-bold tracking-widest text-slate-600">
-                  SELECTED CARRIER: <span className="text-black uppercase">{shipment.courier_partner || 'Swift Line Express'}</span>
+                  SELECTED CARRIER: <span className="text-black uppercase">{shipment.courier_partner || 'Swift Lane Express'}</span>
                 </p>
               </div>
               <div className="text-right">
@@ -120,13 +120,13 @@ export default function LabelGenerator({ shipment, onClose }) {
                 <span className="font-bold uppercase text-[9px] text-slate-500 block mb-0.5">1. SHIP FROM:</span>
                 <p className="font-bold text-xs leading-snug">{shipment.sender_name}</p>
                 <p className="text-[10px] leading-snug text-slate-700">{shipment.sender_address}</p>
-                <p className="font-bold text-xs mt-1 uppercase text-[#0F2C59]">{shipment.sender_country}</p>
+                <p className="font-bold text-xs mt-1 uppercase text-[#0D2622]">{shipment.sender_country}</p>
                 <p className="text-[9px] text-slate-500 mt-0.5">Ph: {shipment.sender_phone || 'N/A'}</p>
               </div>
 
               {/* TO / RECIPIENT */}
               <div className="pl-1">
-                <span className="font-bold uppercase text-[9px] text-[#FF6B00] block mb-0.5">2. DELIVER TO:</span>
+                <span className="font-bold uppercase text-[9px] text-[#059669] block mb-0.5">2. DELIVER TO:</span>
                 <p className="font-bold text-xs leading-snug">{shipment.recipient_name}</p>
                 <p className="text-[10px] leading-snug text-slate-800">{shipment.recipient_address}</p>
                 <p className="font-bold text-xs mt-1 uppercase text-black">{shipment.recipient_country}</p>
@@ -146,7 +146,7 @@ export default function LabelGenerator({ shipment, onClose }) {
               </div>
               <div className="border-r border-slate-300">
                 <span className="text-slate-500 block text-[8px]">CARRIER</span>
-                <span className="text-[#0F2C59] font-bold">{shipment.courier_partner}</span>
+                <span className="text-[#0D2622] font-bold">{shipment.courier_partner}</span>
               </div>
               <div>
                 <span className="text-slate-500 block text-[8px]">VALUE</span>
@@ -157,7 +157,7 @@ export default function LabelGenerator({ shipment, onClose }) {
             {/* Total Freight + Declared Value Bar */}
             <div className="flex justify-between items-center border-b-2 border-black pb-2 text-[9px] font-bold bg-slate-50 px-2 py-1">
               <span className="text-slate-600 uppercase">TOTAL INVOICE &amp; FREIGHT PAID:</span>
-              <span className="text-[#0F2C59] font-black text-[10px]">
+              <span className="text-[#0D2622] font-black text-[10px]">
                 ${totalCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD
               </span>
             </div>
@@ -199,7 +199,7 @@ export default function LabelGenerator({ shipment, onClose }) {
           <button
             type="button"
             onClick={handlePrint}
-            className="px-6 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05D00] active:scale-95 text-white text-sm font-bold flex items-center gap-2 shadow-lg hover:shadow-orange-500/20 transition-all cursor-pointer"
+            className="px-6 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] active:scale-95 text-white text-sm font-bold flex items-center gap-2 shadow-lg hover:shadow-emerald-600/20 transition-all cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>Print Label</span>

@@ -145,7 +145,7 @@ router.post('/', authenticateToken, async (req, res) => {
       recipient_phone: recipient_phone || '',
       recipient_address: recipient_address || '',
       recipient_country,
-      courier_partner: courier_partner || 'Swift Line Express',
+      courier_partner: courier_partner || 'Swift Lane Express',
       service_type: service_type || 'EXPRESS_AIR',
       weight_kg: weight,
       dimensions_cm: dimensions_cm || '30x20x15',

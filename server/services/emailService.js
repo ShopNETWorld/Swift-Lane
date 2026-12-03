@@ -36,9 +36,9 @@ export async function sendEmail({ to, subject, html, text }) {
 
   if (transporter) {
     try {
-      const senderAddress = process.env.SMTP_USER || 'support@myswiftline.com';
+      const senderAddress = process.env.SMTP_USER || 'support@goswiftlane.com';
       const info = await transporter.sendMail({
-        from: `"Swift Line Courier" <${senderAddress}>`,
+        from: `"Swift Lane Courier" <${senderAddress}>`,
         to,
         subject,
         text: text || html.replace(/<[^>]*>?/gm, ''),
@@ -64,30 +64,30 @@ export async function sendEmail({ to, subject, html, text }) {
 export function buildTrackingStatusEmail(shipment, newStatus, location, remarks = '') {
   return {
     to: shipment.recipient_email || shipment.sender_email,
-    subject: `Swift Line Alert: Shipment ${shipment.tracking_number} - Status Updated to ${newStatus}`,
+    subject: `Swift Lane Alert: Shipment ${shipment.tracking_number} - Status Updated to ${newStatus}`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
-        <div style="background-color: #0F2C59; padding: 24px; text-align: center;">
-          <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: bold;">SWIFT LINE WORLDWIDE COURIER</h1>
-          <p style="color: #FF6B00; margin: 5px 0 0 0; font-size: 14px;">Global Logistics & Express Delivery</p>
+        <div style="background-color: #0D2622; padding: 24px; text-align: center;">
+          <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: bold;">SWIFT LANE GLOBAL LOGISTICS</h1>
+          <p style="color: #059669; margin: 5px 0 0 0; font-size: 14px;">Global Logistics & Express Delivery</p>
         </div>
         <div style="padding: 24px; background-color: #ffffff;">
-          <h2 style="color: #0F2C59; margin-top: 0;">Shipment Status Update</h2>
+          <h2 style="color: #0D2622; margin-top: 0;">Shipment Status Update</h2>
           <p>Hello,</p>
-          <p>Your package with tracking number <strong style="color: #FF6B00;">${shipment.tracking_number}</strong> has a new update:</p>
+          <p>Your package with tracking number <strong style="color: #059669;">${shipment.tracking_number}</strong> has a new update:</p>
           
-          <div style="background-color: #F8FAFC; padding: 16px; border-left: 4px solid #FF6B00; border-radius: 4px; margin: 20px 0;">
-            <p style="margin: 0; font-size: 16px; font-weight: bold; color: #0F2C59;">Current Status: ${newStatus.replace('_', ' ')}</p>
+          <div style="background-color: #F8FAFC; padding: 16px; border-left: 4px solid #059669; border-radius: 4px; margin: 20px 0;">
+            <p style="margin: 0; font-size: 16px; font-weight: bold; color: #0D2622;">Current Status: ${newStatus.replace('_', ' ')}</p>
             <p style="margin: 4px 0 0 0; color: #64748B;">Location: ${location || 'In Transit Hub'}</p>
-            ${remarks ? `<p style="margin: 8px 0 0 0; color: #0F2C59; background-color: #FEF3C7; padding: 8px 12px; border-radius: 4px; border-left: 3px solid #FF6B00;"><strong>Scan Remarks:</strong> ${remarks}</p>` : ''}
-            <p style="margin: 6px 0 0 0; color: #64748B;">Courier: ${shipment.courier_partner || 'Swift Line Express'}</p>
+            ${remarks ? `<p style="margin: 8px 0 0 0; color: #0D2622; background-color: #FEF3C7; padding: 8px 12px; border-radius: 4px; border-left: 3px solid #059669;"><strong>Scan Remarks:</strong> ${remarks}</p>` : ''}
+            <p style="margin: 6px 0 0 0; color: #64748B;">Courier: ${shipment.courier_partner || 'Swift Lane Express'}</p>
           </div>
 
           <p>You can live track your package anytime at:</p>
-          <p><a href="https://myswiftline.com/tracking?number=${shipment.tracking_number}" style="display: inline-block; background-color: #FF6B00; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">Live Track Package</a></p>
+          <p><a href="https://goswiftlane.com/tracking?number=${shipment.tracking_number}" style="display: inline-block; background-color: #059669; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">Live Track Package</a></p>
           
           <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
-          <p style="font-size: 12px; color: #94A3B8;">Swift Line Worldwide Courier Inc. | https://myswiftline.com</p>
+          <p style="font-size: 12px; color: #94A3B8;">Swift Lane Global Logistics Inc. | https://goswiftlane.com</p>
         </div>
       </div>
     `
@@ -106,39 +106,39 @@ export async function sendShipmentNotification(shipment, newStatus, location, re
   for (const { email, name, isSender } of recipients) {
     const roleTitle = isSender ? 'Sender Copy' : 'Recipient Notification';
     const actionText = newStatus === 'ORDER_CREATED'
-      ? (isSender ? 'Your shipment booking has been confirmed & registered in the Swift Line global network.' : 'A new international shipment has been dispatched to you via Swift Line Courier.')
+      ? (isSender ? 'Your shipment booking has been confirmed & registered in the Swift Lane global network.' : 'A new international shipment has been dispatched to you via Swift Lane Courier.')
       : `The status of shipment ${shipment.tracking_number} has been updated to ${newStatus.replace('_', ' ')}.`;
 
     await sendEmail({
       to: email,
-      subject: `Swift Line Alert: Shipment [${shipment.tracking_number}] - ${newStatus.replace('_', ' ')} (${roleTitle})`,
+      subject: `Swift Lane Alert: Shipment [${shipment.tracking_number}] - ${newStatus.replace('_', ' ')} (${roleTitle})`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
-          <div style="background-color: #0F2C59; padding: 24px; text-align: center;">
-            <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: bold;">SWIFT LINE WORLDWIDE COURIER</h1>
-            <p style="color: #FF6B00; margin: 5px 0 0 0; font-size: 14px;">Worldwide Express Delivery Network</p>
+          <div style="background-color: #0D2622; padding: 24px; text-align: center;">
+            <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: bold;">SWIFT LANE GLOBAL LOGISTICS</h1>
+            <p style="color: #059669; margin: 5px 0 0 0; font-size: 14px;">Worldwide Express Delivery Network</p>
           </div>
           <div style="padding: 24px; background-color: #ffffff;">
-            <h2 style="color: #0F2C59; margin-top: 0;">Shipment ${newStatus === 'ORDER_CREATED' ? 'Booking Confirmed' : 'Status Update'}</h2>
+            <h2 style="color: #0D2622; margin-top: 0;">Shipment ${newStatus === 'ORDER_CREATED' ? 'Booking Confirmed' : 'Status Update'}</h2>
             <p>Hello <strong>${name || 'Valued Client'}</strong>,</p>
             <p>${actionText}</p>
             
-            <div style="background-color: #F8FAFC; padding: 18px; border-left: 4px solid #FF6B00; border-radius: 6px; margin: 20px 0;">
-              <p style="margin: 0; font-size: 16px; font-weight: bold; color: #0F2C59;">Tracking Number: <span style="color: #FF6B00;">${shipment.tracking_number}</span></p>
+            <div style="background-color: #F8FAFC; padding: 18px; border-left: 4px solid #059669; border-radius: 6px; margin: 20px 0;">
+              <p style="margin: 0; font-size: 16px; font-weight: bold; color: #0D2622;">Tracking Number: <span style="color: #059669;">${shipment.tracking_number}</span></p>
               <p style="margin: 6px 0 0 0; font-size: 13px; color: #475569;"><strong>Status:</strong> ${newStatus.replace('_', ' ')}</p>
               <p style="margin: 4px 0 0 0; font-size: 13px; color: #475569;"><strong>Location:</strong> ${location || 'In Transit Hub'}</p>
-              ${remarks ? `<p style="margin: 8px 0 0 0; font-size: 13px; color: #0F2C59; background-color: #FEF3C7; padding: 8px 12px; border-radius: 4px; border-left: 3px solid #FF6B00;"><strong>Scan Remarks:</strong> ${remarks}</p>` : ''}
-              <p style="margin: 6px 0 0 0; font-size: 13px; color: #475569;"><strong>Carrier:</strong> ${shipment.courier_partner || 'Swift Line Express'}</p>
+              ${remarks ? `<p style="margin: 8px 0 0 0; font-size: 13px; color: #0D2622; background-color: #FEF3C7; padding: 8px 12px; border-radius: 4px; border-left: 3px solid #059669;"><strong>Scan Remarks:</strong> ${remarks}</p>` : ''}
+              <p style="margin: 6px 0 0 0; font-size: 13px; color: #475569;"><strong>Carrier:</strong> ${shipment.courier_partner || 'Swift Lane Express'}</p>
               <p style="margin: 4px 0 0 0; font-size: 13px; color: #475569;"><strong>Route:</strong> ${shipment.sender_country || shipment.origin || 'Origin'} ➔ ${shipment.recipient_country || shipment.destination || 'Destination'}</p>
               <p style="margin: 4px 0 0 0; font-size: 13px; color: #475569;"><strong>Package Weight:</strong> ${shipment.weight_kg || 1} kg</p>
               <p style="margin: 4px 0 0 0; font-size: 13px; color: #475569;"><strong>Declared Cargo Value:</strong> $${shipment.declared_value_usd || 100} USD</p>
             </div>
 
             <p>You can track the live GPS telemetry and transit milestones anytime:</p>
-            <p><a href="https://myswiftline.com/tracking?number=${shipment.tracking_number}" style="display: inline-block; background-color: #FF6B00; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">Live Track Package</a></p>
+            <p><a href="https://goswiftlane.com/tracking?number=${shipment.tracking_number}" style="display: inline-block; background-color: #059669; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">Live Track Package</a></p>
             
             <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
-            <p style="font-size: 12px; color: #94A3B8;">Swift Line Worldwide Courier Inc. | 742 Fifth Avenue, New York, NY 10019 | support@myswiftline.com</p>
+            <p style="font-size: 12px; color: #94A3B8;">Swift Lane Global Logistics Inc. | 742 Fifth Avenue, New York, NY 10019 | support@goswiftlane.com</p>
           </div>
         </div>
       `

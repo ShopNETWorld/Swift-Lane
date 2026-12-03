@@ -1,0 +1,32 @@
+{
+  "name": "Swift Lane Global Logistics",
+  "short_name": "Swift Lane",
+  "description": "Precision global courier, air express, ocean freight, and real-time GPS shipment tracking across 220+ countries.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0D2622",
+  "theme_color": "#0D2622",
+  "categories": ["business", "logistics", "utilities"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

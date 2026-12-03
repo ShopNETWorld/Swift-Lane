@@ -39,17 +39,17 @@ router.post('/chat', async (req, res) => {
   let reply = '';
 
   if (lower.includes('rate') || lower.includes('cost') || lower.includes('price')) {
-    reply = "💡 **Swift Line Express Rates:**\n- Air Express: Starts at **$25.00** base + $4.50/kg (1-3 Days)\n- DHL Express Option: $35.00 base + $6.00/kg\n- Ocean Container: $15.00 base + $2.00/kg (10-15 Days)\n\nYou can use our interactive **Shipping Calculator** for instant weight & destination quotes!";
+    reply = "💡 **Swift Lane Express Rates:**\n- Air Express: Starts at **$25.00** base + $4.50/kg (1-3 Days)\n- DHL Express Option: $35.00 base + $6.00/kg\n- Ocean Container: $15.00 base + $2.00/kg (10-15 Days)\n\nYou can use our interactive **Shipping Calculator** for instant weight & destination quotes!";
   } else if (lower.includes('prohibited') || lower.includes('restricted') || lower.includes('customs')) {
     reply = "⚠️ **Restricted Items Notice:** Dangerous goods, lithium batteries over 100Wh, illegal substances, and uncertified pharmaceuticals cannot be shipped via express air. Customs declarations are required for all international shipments.";
   } else if (lower.includes('dhl') || lower.includes('fedex') || lower.includes('ups') || lower.includes('aramex')) {
-    reply = "🌐 **Global Partner Logistics:** Swift Line integrates with **DHL Express, FedEx World, UPS Worldwide, Aramex, and Maersk** — single-window tracking and consolidated global shipping labels.";
+    reply = "🌐 **Global Partner Logistics:** Swift Lane integrates with **DHL Express, FedEx World, UPS Worldwide, Aramex, and Maersk** — single-window tracking and consolidated global shipping labels.";
   } else if (lower.includes('contact') || lower.includes('phone') || lower.includes('support')) {
-    reply = "📞 **24/7 Swift Line Global Support:**\n- Phone: +1 (800) 555-SWIFT\n- Email: support@myswiftline.com\n- Headquarters: 742 Fifth Avenue, New York, NY 10019";
+    reply = "📞 **24/7 Swift Lane Global Support:**\n- Phone: +1 (800) 555-SWIFT\n- Email: support@goswiftlane.com\n- Headquarters: 742 Fifth Avenue, New York, NY 10019";
   } else if (lower.includes('founded') || lower.includes('history') || lower.includes('about')) {
-    reply = "🏢 **About Swift Line:** Founded in **2011** in New York, Swift Line Worldwide Courier has grown to serve clients across 190+ countries. We specialize in express air freight, ocean logistics, and real-time parcel tracking.";
+    reply = "🏢 **About Swift Lane:** Founded in **2011** in New York, Swift Lane Global Logistics has grown to serve clients across 190+ countries. We specialize in express air freight, ocean logistics, and real-time parcel tracking.";
   } else {
-    reply = `Thank you for contacting Swift Line AI Assistant. I can help you **live track packages**, **calculate global rates**, **find partner couriers**, or **connect you with support**.\n\nTo track a package, simply type your tracking number (e.g. \`SL-9842104-US\`).`;
+    reply = `Thank you for contacting Swift Lane AI Assistant. I can help you **live track packages**, **calculate global rates**, **find partner couriers**, or **connect you with support**.\n\nTo track a package, simply type your tracking number (e.g. \`SL-9842104-US\`).`;
   }
 
   res.json({ reply });
@@ -61,18 +61,18 @@ router.post('/email-transcript', async (req, res) => {
   if (!userEmail) return res.status(400).json({ error: 'User email address is required' });
 
   const formattedMessages = (messages || [])
-    .map(m => `<p><strong>${m.sender === 'user' ? 'Client' : 'Swift Line AI'}:</strong> ${m.text.replace(/\n/g, '<br>')}</p>`)
+    .map(m => `<p><strong>${m.sender === 'user' ? 'Client' : 'Swift Lane AI'}:</strong> ${m.text.replace(/\n/g, '<br>')}</p>`)
     .join('');
 
   const emailHtml = `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #0F2C59; border-radius: 8px; overflow: hidden;">
-      <div style="background-color: #0F2C59; padding: 20px; text-align: center; color: white;">
-        <h2 style="margin:0;">Swift Line AI Support Transcript</h2>
-        <p style="color: #FF6B00; margin: 5px 0 0 0;">Official Customer Service Inquiry</p>
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #0D2622; border-radius: 8px; overflow: hidden;">
+      <div style="background-color: #0D2622; padding: 20px; text-align: center; color: white;">
+        <h2 style="margin:0;">Swift Lane AI Support Transcript</h2>
+        <p style="color: #059669; margin: 5px 0 0 0;">Official Customer Service Inquiry</p>
       </div>
       <div style="padding: 20px; background-color: #ffffff;">
         <p>Hello,</p>
-        <p>Below is your saved AI chat transcript from <strong>https://myswiftline.com</strong>:</p>
+        <p>Below is your saved AI chat transcript from <strong>https://goswiftlane.com</strong>:</p>
         <div style="background-color: #F8FAFC; padding: 15px; border-radius: 6px; margin: 15px 0;">
           ${formattedMessages || '<p>No messages recorded.</p>'}
         </div>
@@ -83,7 +83,7 @@ router.post('/email-transcript', async (req, res) => {
 
   const dispatchResult = await sendEmail({
     to: userEmail,
-    subject: `Swift Line Support Transcript${trackingNumber ? ` (Tracking: ${trackingNumber})` : ''}`,
+    subject: `Swift Lane Support Transcript${trackingNumber ? ` (Tracking: ${trackingNumber})` : ''}`,
     html: emailHtml
   });
 

@@ -107,7 +107,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
     recipient_phone: '',
     recipient_address: '',
     recipient_country: 'United States',
-    courier_partner: 'Swift Line Express',
+    courier_partner: 'Swift Lane Express',
     service_type: 'EXPRESS_AIR',
     weight_kg: 1.0,
     dimensions_cm: '30x20x15',
@@ -136,7 +136,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
     recipient_phone: '',
     recipient_address: '',
     recipient_country: 'United States',
-    courier_partner: 'Swift Line Express',
+    courier_partner: 'Swift Lane Express',
     service_type: 'EXPRESS_AIR',
     weight_kg: 1.0,
     dimensions_cm: '30x20x15',
@@ -331,13 +331,13 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
   // Demo Login Pre-fill
   const handleDemoLogin = (role) => {
     if (role === 'superadmin') {
-      setLoginEmail('superadmin@myswiftline.com');
+      setLoginEmail('superadmin@goswiftlane.com');
       setLoginPassword('superadmin123');
     } else if (role === 'admin') {
-      setLoginEmail('admin@myswiftline.com');
+      setLoginEmail('admin@goswiftlane.com');
       setLoginPassword('admin123');
     } else {
-      setLoginEmail('client@myswiftline.com');
+      setLoginEmail('client@goswiftlane.com');
       setLoginPassword('client123');
     }
   };
@@ -402,7 +402,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
           recipient_phone: '',
           recipient_address: '',
           recipient_country: 'United States',
-          courier_partner: 'Swift Line Express',
+          courier_partner: 'Swift Lane Express',
           service_type: 'EXPRESS_AIR',
           weight_kg: 1.0,
           dimensions_cm: '30x20x15',
@@ -709,7 +709,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
       recipient_phone: shp.recipient_phone || '',
       recipient_address: shp.recipient_address || '',
       recipient_country: shp.recipient_country || shp.destination || 'United States',
-      courier_partner: shp.courier_partner || 'Swift Line Express',
+      courier_partner: shp.courier_partner || 'Swift Lane Express',
       service_type: shp.service_type || 'EXPRESS_AIR',
       weight_kg: shp.weight_kg ?? 1.0,
       dimensions_cm: shp.dimensions_cm || '30x20x15',
@@ -836,15 +836,15 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
   // IF NOT LOGGED IN -> RENDER LOGIN / SIGN UP / FORGOT PASSWORD PORTAL
   if (!user) {
     return (
-      <div className="pt-24 pb-16 min-h-[85vh] flex items-center justify-center px-4">
+      <div className="pt-8 pb-16 min-h-[85vh] flex items-center justify-center px-4">
         <div className="bg-white dark:bg-slate-900 rounded-3xl p-8 max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-800 space-y-6">
           
           <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-[#0F2C59] text-[#FF6B00] flex items-center justify-center mx-auto shadow-md">
+            <div className="w-14 h-14 rounded-2xl bg-[#0D2622] text-[#059669] flex items-center justify-center mx-auto shadow-md">
               <Lock className="w-7 h-7" />
             </div>
-            <h2 className="text-2xl font-extrabold text-[#0F2C59] dark:text-white font-display">
-              {authMode === 'login' && 'Swift Line Portal Login'}
+            <h2 className="text-2xl font-extrabold text-[#0D2622] dark:text-white font-display">
+              {authMode === 'login' && 'Swift Lane Portal Login'}
               {authMode === 'signup' && 'Create Client Account'}
               {authMode === 'forgot' && 'Reset Portal Password'}
             </h2>
@@ -870,14 +870,14 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                 <button
                   type="button"
                   onClick={() => handleDemoLogin('admin')}
-                  className="py-1.5 px-2 rounded-lg bg-[#0F2C59] text-white hover:bg-slate-800"
+                  className="py-1.5 px-2 rounded-lg bg-[#0D2622] text-white hover:bg-slate-800"
                 >
                   Admin
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDemoLogin('client')}
-                  className="py-1.5 px-2 rounded-lg bg-[#FF6B00] text-white hover:bg-[#E05D00]"
+                  className="py-1.5 px-2 rounded-lg bg-[#059669] text-white hover:bg-[#047857]"
                 >
                   Client
                 </button>
@@ -903,8 +903,8 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     required
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
-                    placeholder="email@myswiftline.com"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#FF6B00] focus:outline-none"
+                    placeholder="email@goswiftlane.com"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#059669] focus:outline-none"
                   />
                 </div>
 
@@ -914,7 +914,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     <button
                       type="button"
                       onClick={() => { setAuthMode('forgot'); setLoginError(''); }}
-                      className="text-[11px] text-[#FF6B00] hover:underline font-bold cursor-pointer"
+                      className="text-[11px] text-[#059669] hover:underline font-bold cursor-pointer"
                     >
                       Forgot Password?
                     </button>
@@ -925,14 +925,14 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#FF6B00] focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#059669] focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={loginLoading}
-                  className="w-full py-3.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05D00] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <ShieldCheck className="w-4 h-4" />
                   <span>{loginLoading ? 'Authenticating...' : 'Secure Sign In'}</span>
@@ -945,7 +945,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                   <button
                     type="button"
                     onClick={() => { setAuthMode('signup'); setLoginError(''); }}
-                    className="text-[#FF6B00] font-bold hover:underline cursor-pointer"
+                    className="text-[#059669] font-bold hover:underline cursor-pointer"
                   >
                     Sign Up
                   </button>
@@ -973,7 +973,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     value={signupForm.fullName}
                     onChange={(e) => setSignupForm({ ...signupForm, fullName: e.target.value })}
                     placeholder="e.g. John Doe"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#FF6B00] focus:outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#059669] focus:outline-none"
                   />
                 </div>
 
@@ -985,7 +985,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     value={signupForm.email}
                     onChange={(e) => setSignupForm({ ...signupForm, email: e.target.value })}
                     placeholder="you@company.com"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#FF6B00] focus:outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#059669] focus:outline-none"
                   />
                 </div>
 
@@ -997,7 +997,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     value={signupForm.password}
                     onChange={(e) => setSignupForm({ ...signupForm, password: e.target.value })}
                     placeholder="At least 6 characters"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#FF6B00] focus:outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#059669] focus:outline-none"
                   />
                 </div>
 
@@ -1009,7 +1009,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                       value={signupForm.phone}
                       onChange={(e) => setSignupForm({ ...signupForm, phone: e.target.value })}
                       placeholder="+1 (555) 000-0000"
-                      className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#FF6B00] focus:outline-none"
+                      className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#059669] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -1019,7 +1019,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                       value={signupForm.country}
                       onChange={(e) => setSignupForm({ ...signupForm, country: e.target.value })}
                       placeholder="United States"
-                      className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#FF6B00] focus:outline-none"
+                      className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#059669] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1027,7 +1027,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                 <button
                   type="submit"
                   disabled={signupLoading}
-                  className="w-full py-3.5 mt-2 rounded-xl bg-[#FF6B00] hover:bg-[#E05D00] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 mt-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <UserPlus className="w-4 h-4" />
                   <span>{signupLoading ? 'Creating Account...' : 'Create Account'}</span>
@@ -1040,7 +1040,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                   <button
                     type="button"
                     onClick={() => { setAuthMode('login'); setSignupError(''); }}
-                    className="text-[#FF6B00] font-bold hover:underline cursor-pointer"
+                    className="text-[#059669] font-bold hover:underline cursor-pointer"
                   >
                     Sign In
                   </button>
@@ -1074,15 +1074,15 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     required
                     value={forgotEmail}
                     onChange={(e) => setForgotEmail(e.target.value)}
-                    placeholder="email@myswiftline.com"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#FF6B00] focus:outline-none"
+                    placeholder="email@goswiftlane.com"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#059669] focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={forgotLoading}
-                  className="w-full py-3.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05D00] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Key className="w-4 h-4" />
                   <span>{forgotLoading ? 'Sending Credentials...' : 'Send Reset Instructions'}</span>
@@ -1093,7 +1093,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                 <button
                   type="button"
                   onClick={() => { setAuthMode('login'); setForgotError(''); setForgotMessage(''); }}
-                  className="text-xs text-[#0F2C59] dark:text-slate-300 font-bold hover:text-[#FF6B00] dark:hover:text-[#FF6B00] cursor-pointer"
+                  className="text-xs text-[#0D2622] dark:text-slate-300 font-bold hover:text-[#059669] dark:hover:text-[#059669] cursor-pointer"
                 >
                   ← Back to Sign In
                 </button>
@@ -1108,7 +1108,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
 
   // IF LOGGED IN -> RENDER RBAC DASHBOARD PORTAL
   return (
-    <div className="pt-24 pb-16 min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="pt-8 pb-16 min-h-screen bg-slate-50 dark:bg-slate-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Flash Message Banner */}
@@ -1123,10 +1123,10 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
         )}
 
         {/* Top User Greeting & Role Banner */}
-        <div className="bg-[#0F2C59] text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b-4 border-[#FF6B00]">
+        <div className="bg-[#0D2622] text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b-4 border-[#059669]">
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="bg-[#FF6B00] text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+              <span className="bg-[#059669] text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
                 {user.role} Portal
               </span>
               <span className="text-xs text-slate-300 font-semibold">Active Session: {user.email}</span>
@@ -1137,7 +1137,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
               )}
             </div>
             <h1 className="text-3xl font-extrabold font-display">Welcome back, {user.fullName || 'User'}!</h1>
-            <p className="text-xs text-slate-300">Swift Line Worldwide Courier • Strict Scoped RBAC & Permissions Control</p>
+            <p className="text-xs text-slate-300">Swift Lane Global Logistics • Strict Scoped RBAC & Permissions Control</p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -1164,7 +1164,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow border border-slate-200 dark:border-slate-800">
               <span className="text-xs font-bold text-slate-400 block">Total Revenue</span>
-              <p className="text-2xl font-black text-[#0F2C59] dark:text-[#FF6B00]">${systemMetrics.metrics.totalRevenueUSD} USD</p>
+              <p className="text-2xl font-black text-[#0D2622] dark:text-[#059669]">${systemMetrics.metrics.totalRevenueUSD} USD</p>
             </div>
             <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow border border-slate-200 dark:border-slate-800">
               <span className="text-xs font-bold text-slate-400 block">System Users</span>
@@ -1215,11 +1215,11 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
             onClick={() => setActiveTab('shipments')}
             className={`px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === 'shipments'
-                ? 'bg-[#0F2C59] text-white shadow-md'
+                ? 'bg-[#0D2622] text-white shadow-md'
                 : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
             }`}
           >
-            <Truck className="w-4 h-4 text-[#FF6B00]" />
+            <Truck className="w-4 h-4 text-[#059669]" />
             <span>
               {user.role === 'admin' ? `Assigned Shipments (${shipments.length})` : `Shipments (${shipments.length})`}
             </span>
@@ -1231,7 +1231,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
               onClick={() => setActiveTab('new_shipment')}
               className={`px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 whitespace-nowrap transition-all ${
                 activeTab === 'new_shipment'
-                  ? 'bg-[#FF6B00] text-white shadow-md'
+                  ? 'bg-[#059669] text-white shadow-md'
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
               }`}
             >
@@ -1293,7 +1293,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
           <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-xl border border-slate-200 dark:border-slate-800 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="text-xl font-extrabold text-[#0F2C59] dark:text-white font-display">
+                <h3 className="text-xl font-extrabold text-[#0D2622] dark:text-white font-display">
                   {user.role === 'admin' ? 'Assigned Clients Package Queue' : 'Registered Package Queue'}
                 </h3>
                 <span className="text-xs text-slate-400">
@@ -1306,7 +1306,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
               {(user.role !== 'admin' || hasPerm('manage_shipments')) && (
                 <button
                   onClick={() => setActiveTab('new_shipment')}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF6B00] text-white text-xs font-bold hover:bg-[#E05D00] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#059669] text-white text-xs font-bold hover:bg-[#047857] transition-colors"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Book Shipment</span>
@@ -1343,7 +1343,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-semibold">
                     {shipments.map((shp) => (
                       <tr key={shp.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                        <td className="py-4 px-3 font-mono font-bold text-[#FF6B00]">
+                        <td className="py-4 px-3 font-mono font-bold text-[#059669]">
                           {shp.tracking_number}
                         </td>
                         <td className="py-4 px-3">
@@ -1356,7 +1356,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                           </span>
                         </td>
                         <td className="py-4 px-3">
-                          <span className="bg-amber-100 dark:bg-amber-950/60 text-[#FF6B00] px-2.5 py-1 rounded-full font-bold uppercase text-[10px]">
+                          <span className="bg-amber-100 dark:bg-amber-950/60 text-[#059669] px-2.5 py-1 rounded-full font-bold uppercase text-[10px]">
                             {shp.status.replace('_', ' ')}
                           </span>
                         </td>
@@ -1368,7 +1368,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                             <select
                               value={shp.assigned_admin_id || 'unassigned'}
                               onChange={(e) => handleAssignShipment(shp.id, e.target.value)}
-                              className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-bold text-[11px] focus:ring-2 focus:ring-[#FF6B00] cursor-pointer"
+                              className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-bold text-[11px] focus:ring-2 focus:ring-[#059669] cursor-pointer"
                             >
                               <option value="unassigned">Unassigned</option>
                               {adminOptions.map(adm => (
@@ -1384,7 +1384,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                           {(user.role === 'superadmin' || user.role === 'client' || hasPerm('print_documents')) && (
                             <button
                               onClick={() => setSelectedLabelShipment(shp)}
-                              className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#FF6B00] hover:text-white text-slate-700 dark:text-slate-200 font-bold text-[11px] transition-colors"
+                              className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#059669] hover:text-white text-slate-700 dark:text-slate-200 font-bold text-[11px] transition-colors"
                               title="Print Barcode Label"
                             >
                               <Barcode className="w-3.5 h-3.5 inline mr-1" /> Label
@@ -1395,7 +1395,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                           {(user.role === 'superadmin' || user.role === 'client' || hasPerm('print_documents')) && (
                             <button
                               onClick={() => setSelectedReceiptShipment(shp)}
-                              className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#0F2C59] hover:text-white text-slate-700 dark:text-slate-200 font-bold text-[11px] transition-colors"
+                              className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#0D2622] hover:text-white text-slate-700 dark:text-slate-200 font-bold text-[11px] transition-colors"
                               title="Print Receipt"
                             >
                               <FileText className="w-3.5 h-3.5 inline mr-1" /> Receipt
@@ -1451,14 +1451,14 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
         {/* TAB 2: BOOK NEW SHIPMENT FORM */}
         {activeTab === 'new_shipment' && (
           <div className="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-xl border border-slate-200 dark:border-slate-800 max-w-3xl mx-auto space-y-6">
-            <h3 className="text-2xl font-extrabold text-[#0F2C59] dark:text-white font-display">
+            <h3 className="text-2xl font-extrabold text-[#0D2622] dark:text-white font-display">
               Book International Shipment
             </h3>
 
             <form onSubmit={handleCreateShipment} className="space-y-6">
               {/* Sender Details */}
               <div className="space-y-3">
-                <span className="text-xs font-bold text-[#FF6B00] uppercase tracking-wider block border-b pb-1">1. Sender Information</span>
+                <span className="text-xs font-bold text-[#059669] uppercase tracking-wider block border-b pb-1">1. Sender Information</span>
                 <div className="grid grid-cols-2 gap-3">
                   <input
                     type="text"
@@ -1499,7 +1499,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
 
               {/* Recipient Details */}
               <div className="space-y-3">
-                <span className="text-xs font-bold text-[#FF6B00] uppercase tracking-wider block border-b pb-1">2. Recipient Information</span>
+                <span className="text-xs font-bold text-[#059669] uppercase tracking-wider block border-b pb-1">2. Recipient Information</span>
                 <div className="grid grid-cols-2 gap-3">
                   <input
                     type="text"
@@ -1540,7 +1540,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
 
               {/* Courier Selection & Weight */}
               <div className="space-y-3">
-                <span className="text-xs font-bold text-[#FF6B00] uppercase tracking-wider block border-b pb-1">3. Package & Carrier</span>
+                <span className="text-xs font-bold text-[#059669] uppercase tracking-wider block border-b pb-1">3. Package & Carrier</span>
                 <div className="grid grid-cols-3 gap-3">
                   <div>
                     <label className="text-[10px] font-bold text-slate-500 block mb-1">Carrier Network</label>
@@ -1549,7 +1549,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                       onChange={(e) => setNewShipmentForm({ ...newShipmentForm, courier_partner: e.target.value })}
                       className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white border"
                     >
-                      <option value="Swift Line Express">Swift Line Express</option>
+                      <option value="Swift Lane Express">Swift Lane Express</option>
                       <option value="DHL Express">DHL Express</option>
                       <option value="FedEx World Express">FedEx World Express</option>
                       <option value="UPS Worldwide Saver">UPS Worldwide Saver</option>
@@ -1604,7 +1604,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
 
               <button
                 type="submit"
-                className="w-full py-4 rounded-2xl bg-[#FF6B00] hover:bg-[#E05D00] text-white font-bold text-sm shadow-xl transition-all"
+                className="w-full py-4 rounded-2xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm shadow-xl transition-all"
               >
                 Create Shipment & Issue Barcode Airway Bill
               </button>
@@ -1618,7 +1618,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
             
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 className="text-xl font-extrabold text-[#0F2C59] dark:text-white font-display">
+                <h3 className="text-xl font-extrabold text-[#0D2622] dark:text-white font-display">
                   {user.role === 'admin' ? 'My Assigned Clients Directory' : 'System User Directory & Access Management'}
                 </h3>
                 <p className="text-xs text-slate-400">
@@ -1696,7 +1696,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                               className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
                               title="Reset or change this admin's password"
                             >
-                              <Key className="w-3.5 h-3.5 text-[#FF6B00]" />
+                              <Key className="w-3.5 h-3.5 text-[#059669]" />
                               <span>Reset Password</span>
                             </button>
 
@@ -1715,7 +1715,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                             <select
                               value={adminUser.role}
                               onChange={(e) => handleChangeRole(adminUser.id, e.target.value)}
-                              className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs font-bold focus:ring-2 focus:ring-[#FF6B00] cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs font-bold focus:ring-2 focus:ring-[#059669] cursor-pointer"
                             >
                               <option value="admin">Role: Admin</option>
                               <option value="client">Demote to Client</option>
@@ -1760,7 +1760,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
             {/* CLIENTS DIRECTORY & ASSIGNMENT SECTION */}
             <div className="space-y-4 pt-4">
               <div className="flex items-center justify-between border-b pb-2">
-                <h4 className="text-sm font-extrabold text-[#0F2C59] dark:text-white uppercase tracking-wider">
+                <h4 className="text-sm font-extrabold text-[#0D2622] dark:text-white uppercase tracking-wider">
                   {user.role === 'superadmin' ? '2. Clients & Admin Assignments' : 'My Assigned Clients'}
                 </h4>
                 <span className="text-[11px] text-slate-400">
@@ -1800,7 +1800,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                               <select
                                 value={client.assigned_admin_id || 'unassigned'}
                                 onChange={(e) => handleAssignClient(client.id, e.target.value)}
-                                className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-bold text-xs focus:ring-2 focus:ring-[#FF6B00]"
+                                className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-bold text-xs focus:ring-2 focus:ring-[#059669]"
                               >
                                 <option value="unassigned">Unassigned</option>
                                 {adminOptions.map(adm => (
@@ -1842,7 +1842,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                               {user.role === 'superadmin' && (
                                 <button
                                   onClick={() => handleChangeRole(client.id, 'admin')}
-                                  className="px-2.5 py-1.5 bg-[#0F2C59] hover:bg-[#1B4B8A] text-white text-xs font-bold rounded-lg inline-flex items-center gap-1 shadow-sm transition-all cursor-pointer"
+                                  className="px-2.5 py-1.5 bg-[#0D2622] hover:bg-[#1B4B8A] text-white text-xs font-bold rounded-lg inline-flex items-center gap-1 shadow-sm transition-all cursor-pointer"
                                   title="Promote this client to admin"
                                 >
                                   <UserPlus className="w-3.5 h-3.5" />
@@ -1867,7 +1867,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
           <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-xl border border-slate-200 dark:border-slate-800 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 className="text-xl font-extrabold text-[#0F2C59] dark:text-white font-display">
+                <h3 className="text-xl font-extrabold text-[#0D2622] dark:text-white font-display">
                   Website & Platform Settings (Full CRUD)
                 </h3>
                 <p className="text-xs text-slate-400">
@@ -1884,9 +1884,9 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                   description: '',
                   is_public: true
                 })}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0F2C59] hover:bg-slate-800 text-white text-xs font-bold shadow"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0D2622] hover:bg-slate-800 text-white text-xs font-bold shadow"
               >
-                <Plus className="w-4 h-4 text-[#FF6B00]" />
+                <Plus className="w-4 h-4 text-[#059669]" />
                 <span>Add New Setting</span>
               </button>
             </div>
@@ -1906,7 +1906,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-semibold">
                   {settingsList.map((st) => (
                     <tr key={st.key} className="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                      <td className="py-3.5 px-3 font-mono font-bold text-[#0F2C59] dark:text-cyan-400">
+                      <td className="py-3.5 px-3 font-mono font-bold text-[#0D2622] dark:text-cyan-400">
                         {st.key}
                       </td>
                       <td className="py-3.5 px-3 max-w-[220px] truncate text-slate-900 dark:text-white font-bold">
@@ -1937,7 +1937,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                             description: st.description,
                             is_public: st.is_public
                           })}
-                          className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#FF6B00] hover:text-white font-bold text-[11px]"
+                          className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#059669] hover:text-white font-bold text-[11px]"
                         >
                           <Edit className="w-3.5 h-3.5 inline mr-1" /> Edit
                         </button>
@@ -1963,7 +1963,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
         {/* TAB 5: SUPER ADMIN SECURITY LOGS */}
         {activeTab === 'security' && systemMetrics && (
           <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-xl border border-slate-200 dark:border-slate-800 space-y-6">
-            <h3 className="text-xl font-extrabold text-[#0F2C59] dark:text-white font-display">
+            <h3 className="text-xl font-extrabold text-[#0D2622] dark:text-white font-display">
               Security Audit & DDoS Defense Monitor
             </h3>
             <div className="space-y-3 font-mono text-xs">
@@ -1985,7 +1985,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
             <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-slate-700">
               <div className="flex items-center justify-between">
-                <h3 className="font-bold text-lg text-[#0F2C59] dark:text-white">
+                <h3 className="font-bold text-lg text-[#0D2622] dark:text-white">
                   {settingModal.isNew ? 'Create Website Setting' : `Edit Setting: ${settingModal.key}`}
                 </h3>
                 <button onClick={() => setSettingModal(null)}><X className="w-5 h-5 text-slate-400" /></button>
@@ -2043,7 +2043,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                         type="checkbox"
                         checked={settingModal.is_public}
                         onChange={(e) => setSettingModal({ ...settingModal, is_public: e.target.checked })}
-                        className="rounded accent-[#FF6B00]"
+                        className="rounded accent-[#059669]"
                       />
                       <span className="text-xs font-semibold">Public API</span>
                     </label>
@@ -2071,7 +2071,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl bg-[#0F2C59] text-white font-bold text-xs shadow hover:bg-slate-800"
+                    className="px-4 py-2 rounded-xl bg-[#0D2622] text-white font-bold text-xs shadow hover:bg-slate-800"
                   >
                     Save Setting
                   </button>
@@ -2087,8 +2087,8 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
             <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-slate-200 dark:border-slate-800">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
-                  <h3 className="font-extrabold text-lg text-[#0F2C59] dark:text-white flex items-center gap-2">
-                    <Key className="w-5 h-5 text-[#FF6B00]" />
+                  <h3 className="font-extrabold text-lg text-[#0D2622] dark:text-white flex items-center gap-2">
+                    <Key className="w-5 h-5 text-[#059669]" />
                     <span>Reset Account Password</span>
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -2123,7 +2123,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     <button
                       type="button"
                       onClick={handleGenerateRandomPassword}
-                      className="text-[11px] font-bold text-[#FF6B00] hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-[#059669] hover:underline cursor-pointer"
                     >
                       Generate Strong Password
                     </button>
@@ -2135,7 +2135,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     value={resetPasswordValue}
                     onChange={(e) => setResetPasswordValue(e.target.value)}
                     placeholder="Enter new password..."
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#059669]"
                   />
                 </div>
 
@@ -2144,7 +2144,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     type="checkbox"
                     checked={resetPasswordEmailNotify}
                     onChange={(e) => setResetPasswordEmailNotify(e.target.checked)}
-                    className="rounded border-slate-300 text-[#FF6B00] focus:ring-[#FF6B00]"
+                    className="rounded border-slate-300 text-[#059669] focus:ring-[#059669]"
                   />
                   <span>Send new password via email to {resetPasswordUser.email}</span>
                 </label>
@@ -2160,7 +2160,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                   <button
                     type="submit"
                     disabled={resetPasswordLoading}
-                    className="px-5 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05D00] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <Lock className="w-3.5 h-3.5" />
                     <span>{resetPasswordLoading ? 'Updating...' : 'Update Password'}</span>
@@ -2176,7 +2176,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
             <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-slate-700">
               <div className="flex items-center justify-between">
-                <h3 className="font-bold text-lg text-[#0F2C59] dark:text-white">Create New Client Account</h3>
+                <h3 className="font-bold text-lg text-[#0D2622] dark:text-white">Create New Client Account</h3>
                 <button onClick={() => setClientModalOpen(false)}><X className="w-5 h-5 text-slate-400" /></button>
               </div>
 
@@ -2272,8 +2272,8 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
             <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-slate-200 dark:border-slate-800">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
-                  <h3 className="font-extrabold text-lg text-[#0F2C59] dark:text-white flex items-center gap-2">
-                    <Key className="w-5 h-5 text-[#FF6B00]" />
+                  <h3 className="font-extrabold text-lg text-[#0D2622] dark:text-white flex items-center gap-2">
+                    <Key className="w-5 h-5 text-[#059669]" />
                     <span>Reset Account Password</span>
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -2308,7 +2308,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     <button
                       type="button"
                       onClick={handleGenerateRandomPassword}
-                      className="text-[11px] font-bold text-[#FF6B00] hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-[#059669] hover:underline cursor-pointer"
                     >
                       Generate Strong Password
                     </button>
@@ -2320,7 +2320,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     value={resetPasswordValue}
                     onChange={(e) => setResetPasswordValue(e.target.value)}
                     placeholder="Enter new password..."
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#059669]"
                   />
                 </div>
 
@@ -2329,7 +2329,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     type="checkbox"
                     checked={resetPasswordEmailNotify}
                     onChange={(e) => setResetPasswordEmailNotify(e.target.checked)}
-                    className="rounded border-slate-300 text-[#FF6B00] focus:ring-[#FF6B00]"
+                    className="rounded border-slate-300 text-[#059669] focus:ring-[#059669]"
                   />
                   <span>Send new password via email to {resetPasswordUser.email}</span>
                 </label>
@@ -2345,7 +2345,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                   <button
                     type="submit"
                     disabled={resetPasswordLoading}
-                    className="px-5 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05D00] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <Lock className="w-3.5 h-3.5" />
                     <span>{resetPasswordLoading ? 'Updating...' : 'Update Password'}</span>
@@ -2366,7 +2366,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     <Edit className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="font-extrabold text-base text-[#0F2C59] dark:text-white">Edit User Information</h3>
+                    <h3 className="font-extrabold text-base text-[#0D2622] dark:text-white">Edit User Information</h3>
                     <p className="text-[11px] text-slate-500">Updating profile for {editUserModal.email}</p>
                   </div>
                 </div>
@@ -2509,7 +2509,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                   <button
                     type="submit"
                     disabled={editUserLoading}
-                    className="px-5 py-2.5 rounded-xl bg-[#0F2C59] hover:bg-[#1A4384] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-[#0D2622] hover:bg-[#1A4384] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>{editUserLoading ? 'Saving...' : 'Save User Changes'}</span>
@@ -2526,8 +2526,8 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
             <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-slate-200 dark:border-slate-800">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
-                  <h3 className="font-extrabold text-lg text-[#0F2C59] dark:text-white flex items-center gap-2">
-                    <Key className="w-5 h-5 text-[#FF6B00]" />
+                  <h3 className="font-extrabold text-lg text-[#0D2622] dark:text-white flex items-center gap-2">
+                    <Key className="w-5 h-5 text-[#059669]" />
                     <span>Reset Account Password</span>
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -2562,7 +2562,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     <button
                       type="button"
                       onClick={handleGenerateRandomPassword}
-                      className="text-[11px] font-bold text-[#FF6B00] hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-[#059669] hover:underline cursor-pointer"
                     >
                       Generate Strong Password
                     </button>
@@ -2574,7 +2574,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     value={resetPasswordValue}
                     onChange={(e) => setResetPasswordValue(e.target.value)}
                     placeholder="Enter new password..."
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#059669]"
                   />
                 </div>
 
@@ -2583,7 +2583,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     type="checkbox"
                     checked={resetPasswordEmailNotify}
                     onChange={(e) => setResetPasswordEmailNotify(e.target.checked)}
-                    className="rounded border-slate-300 text-[#FF6B00] focus:ring-[#FF6B00]"
+                    className="rounded border-slate-300 text-[#059669] focus:ring-[#059669]"
                   />
                   <span>Send new password via email to {resetPasswordUser.email}</span>
                 </label>
@@ -2599,7 +2599,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                   <button
                     type="submit"
                     disabled={resetPasswordLoading}
-                    className="px-5 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05D00] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <Lock className="w-3.5 h-3.5" />
                     <span>{resetPasswordLoading ? 'Updating...' : 'Update Password'}</span>
@@ -2616,12 +2616,12 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
             <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 border border-slate-200 dark:border-slate-800 max-h-[92vh] overflow-y-auto">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
-                  <h3 className="font-extrabold text-lg text-[#0F2C59] dark:text-white flex items-center gap-2">
+                  <h3 className="font-extrabold text-lg text-[#0D2622] dark:text-white flex items-center gap-2">
                     <Edit className="w-5 h-5 text-blue-600" />
                     <span>Edit Shipment Information</span>
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Tracking #: <span className="font-mono font-bold text-[#FF6B00]">{editShipmentModal.tracking_number}</span>
+                    Tracking #: <span className="font-mono font-bold text-[#059669]">{editShipmentModal.tracking_number}</span>
                   </p>
                 </div>
                 <button
@@ -2642,7 +2642,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
               <form onSubmit={handleEditShipmentSubmit} className="space-y-4">
                 {/* 1. SENDER DETAILS */}
                 <div className="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
-                  <span className="text-[11px] font-bold text-[#FF6B00] uppercase tracking-wider block">1. Sender Information</span>
+                  <span className="text-[11px] font-bold text-[#059669] uppercase tracking-wider block">1. Sender Information</span>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="text-[10px] font-bold text-slate-500 block mb-1">Sender Full Name</label>
@@ -2700,7 +2700,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
 
                 {/* 2. RECIPIENT DETAILS */}
                 <div className="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
-                  <span className="text-[11px] font-bold text-[#FF6B00] uppercase tracking-wider block">2. Recipient Information</span>
+                  <span className="text-[11px] font-bold text-[#059669] uppercase tracking-wider block">2. Recipient Information</span>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="text-[10px] font-bold text-slate-500 block mb-1">Recipient Full Name</label>
@@ -2758,7 +2758,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
 
                 {/* 3. PACKAGE & LOGISTICS DETAILS */}
                 <div className="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
-                  <span className="text-[11px] font-bold text-[#FF6B00] uppercase tracking-wider block">3. Package & Logistics Details</span>
+                  <span className="text-[11px] font-bold text-[#059669] uppercase tracking-wider block">3. Package & Logistics Details</span>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div>
                       <label className="text-[10px] font-bold text-slate-500 block mb-1">Carrier Network</label>
@@ -2767,7 +2767,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                         onChange={(e) => setEditShipmentForm({ ...editShipmentForm, courier_partner: e.target.value })}
                         className="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800 text-xs border border-slate-300 dark:border-slate-700 font-bold"
                       >
-                        <option value="Swift Line Express">Swift Line Express</option>
+                        <option value="Swift Lane Express">Swift Lane Express</option>
                         <option value="DHL Express">DHL Express</option>
                         <option value="FedEx World Express">FedEx World Express</option>
                         <option value="UPS Worldwide Saver">UPS Worldwide Saver</option>
@@ -2850,7 +2850,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                       <select
                         value={editShipmentForm.status}
                         onChange={(e) => setEditShipmentForm({ ...editShipmentForm, status: e.target.value })}
-                        className="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800 text-xs border border-slate-300 dark:border-slate-700 font-bold text-[#FF6B00]"
+                        className="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800 text-xs border border-slate-300 dark:border-slate-700 font-bold text-[#059669]"
                       >
                         <option value="ORDER_CREATED">Order Created</option>
                         <option value="PICKED_UP">Picked Up</option>
@@ -2908,7 +2908,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                   <button
                     type="submit"
                     disabled={editShipmentLoading}
-                    className="px-5 py-2.5 rounded-xl bg-[#0F2C59] hover:bg-[#1A4384] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-[#0D2622] hover:bg-[#1A4384] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>{editShipmentLoading ? 'Saving...' : 'Save Shipment Changes'}</span>
@@ -2925,8 +2925,8 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
             <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-slate-200 dark:border-slate-800">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
-                  <h3 className="font-extrabold text-lg text-[#0F2C59] dark:text-white flex items-center gap-2">
-                    <Key className="w-5 h-5 text-[#FF6B00]" />
+                  <h3 className="font-extrabold text-lg text-[#0D2622] dark:text-white flex items-center gap-2">
+                    <Key className="w-5 h-5 text-[#059669]" />
                     <span>Reset Account Password</span>
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -2961,7 +2961,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     <button
                       type="button"
                       onClick={handleGenerateRandomPassword}
-                      className="text-[11px] font-bold text-[#FF6B00] hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-[#059669] hover:underline cursor-pointer"
                     >
                       Generate Strong Password
                     </button>
@@ -2973,7 +2973,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     value={resetPasswordValue}
                     onChange={(e) => setResetPasswordValue(e.target.value)}
                     placeholder="Enter new password..."
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#059669]"
                   />
                 </div>
 
@@ -2982,7 +2982,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     type="checkbox"
                     checked={resetPasswordEmailNotify}
                     onChange={(e) => setResetPasswordEmailNotify(e.target.checked)}
-                    className="rounded border-slate-300 text-[#FF6B00] focus:ring-[#FF6B00]"
+                    className="rounded border-slate-300 text-[#059669] focus:ring-[#059669]"
                   />
                   <span>Send new password via email to {resetPasswordUser.email}</span>
                 </label>
@@ -2998,7 +2998,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                   <button
                     type="submit"
                     disabled={resetPasswordLoading}
-                    className="px-5 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05D00] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <Lock className="w-3.5 h-3.5" />
                     <span>{resetPasswordLoading ? 'Updating...' : 'Update Password'}</span>
@@ -3013,7 +3013,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
         {statusUpdateShipment && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
             <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-slate-700">
-              <h3 className="font-bold text-lg text-[#0F2C59] dark:text-white">Update Package Status</h3>
+              <h3 className="font-bold text-lg text-[#0D2622] dark:text-white">Update Package Status</h3>
               <p className="text-xs text-slate-500">Tracking #: {statusUpdateShipment.tracking_number}</p>
               
               <form onSubmit={handleStatusUpdateSubmit} className="space-y-4">
@@ -3067,7 +3067,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl bg-[#FF6B00] text-white font-bold text-xs shadow"
+                    className="px-4 py-2 rounded-xl bg-[#059669] text-white font-bold text-xs shadow"
                   >
                     Update & Send Email Alert
                   </button>
@@ -3083,8 +3083,8 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
             <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-slate-200 dark:border-slate-800">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
-                  <h3 className="font-extrabold text-lg text-[#0F2C59] dark:text-white flex items-center gap-2">
-                    <Key className="w-5 h-5 text-[#FF6B00]" />
+                  <h3 className="font-extrabold text-lg text-[#0D2622] dark:text-white flex items-center gap-2">
+                    <Key className="w-5 h-5 text-[#059669]" />
                     <span>Reset Account Password</span>
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -3119,7 +3119,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     <button
                       type="button"
                       onClick={handleGenerateRandomPassword}
-                      className="text-[11px] font-bold text-[#FF6B00] hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-[#059669] hover:underline cursor-pointer"
                     >
                       Generate Strong Password
                     </button>
@@ -3131,7 +3131,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     value={resetPasswordValue}
                     onChange={(e) => setResetPasswordValue(e.target.value)}
                     placeholder="Enter new password..."
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-[#059669]"
                   />
                 </div>
 
@@ -3140,7 +3140,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                     type="checkbox"
                     checked={resetPasswordEmailNotify}
                     onChange={(e) => setResetPasswordEmailNotify(e.target.checked)}
-                    className="rounded border-slate-300 text-[#FF6B00] focus:ring-[#FF6B00]"
+                    className="rounded border-slate-300 text-[#059669] focus:ring-[#059669]"
                   />
                   <span>Send new password via email to {resetPasswordUser.email}</span>
                 </label>
@@ -3156,7 +3156,7 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                   <button
                     type="submit"
                     disabled={resetPasswordLoading}
-                    className="px-5 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05D00] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <Lock className="w-3.5 h-3.5" />
                     <span>{resetPasswordLoading ? 'Updating...' : 'Update Password'}</span>
