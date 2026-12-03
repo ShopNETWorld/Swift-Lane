@@ -10,7 +10,7 @@ import ReceiptGenerator from '../components/ReceiptGenerator';
 import { translations } from '../i18n/translations';
 import { apiFetch } from '../utils/api.js';
 
-export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
+export default function Dashboard({ lang = 'en', user, onLogin, onLogout, onUpdateUser }) {
   const t = translations[lang] || translations.en;
 
   // Login & Auth Form States
@@ -625,6 +625,9 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
       const data = await res.json();
       if (res.ok) {
         flashMessage(`User profile for "${data.user.fullName}" updated successfully.`);
+        if (data.user.id === user?.id && onUpdateUser) {
+          onUpdateUser(data.user);
+        }
         setEditUserModal(null);
         loadDashboardData();
       } else {
@@ -635,6 +638,29 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
       setEditUserError('Unable to connect to server. Please try again.');
     } finally {
       setEditUserLoading(false);
+    }
+  };
+
+  // Delete User Account (SuperAdmin Only)
+  const handleDeleteUser = async (targetUser) => {
+    if (!window.confirm(`Are you sure you want to permanently delete "${targetUser.fullName}" (${targetUser.email})?`)) {
+      return;
+    }
+    try {
+      const res = await apiFetch(`/api/auth/users/${targetUser.id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (res.ok) {
+        flashMessage(data.message || 'User account deleted.');
+        loadDashboardData();
+      } else {
+        alert(data.error || 'Failed to delete user.');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Unable to connect to server.');
     }
   };
 
@@ -1137,10 +1163,20 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
               )}
             </div>
             <h1 className="text-3xl font-extrabold font-display">Welcome back, {user.fullName || 'User'}!</h1>
-            <p className="text-xs text-slate-300">Swift Lane Global Logistics • Strict Scoped RBAC & Permissions Control</p>
+            <p className="text-xs text-slate-300">Swift Lane Global Logistics • Operations &amp; Dispatch Portal</p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
+            {user.role === 'superadmin' && (
+              <button
+                onClick={() => openEditUser(user)}
+                className="px-3.5 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                title="Edit My Profile"
+              >
+                <Edit className="w-3.5 h-3.5" />
+                <span>Edit My Profile</span>
+              </button>
+            )}
             <button
               onClick={loadDashboardData}
               className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5"
@@ -1638,6 +1674,81 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout }) {
                 </button>
               )}
             </div>
+
+            {/* SUPER ADMIN ONLY: SUPER ADMIN ACCOUNTS MANAGEMENT */}
+            {user.role === 'superadmin' && (
+              <div className="space-y-4 pt-2">
+                <div className="flex items-center justify-between border-b pb-2">
+                  <h4 className="text-sm font-extrabold text-[#059669] uppercase tracking-wider">
+                    Super Admin Accounts
+                  </h4>
+                  <span className="text-[11px] text-slate-400">Edit your own profile or manage other Super Admins</span>
+                </div>
+
+                <div className="space-y-3">
+                  {usersList.filter(u => u.role === 'superadmin').map((saUser) => {
+                    const isSelf = saUser.id === user.id;
+                    return (
+                      <div
+                        key={saUser.id}
+                        className="bg-emerald-50/60 dark:bg-emerald-950/20 p-4 rounded-2xl border border-emerald-200 dark:border-emerald-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      >
+                        <div>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-extrabold text-sm text-slate-900 dark:text-white">
+                              {saUser.fullName}
+                            </span>
+                            {isSelf && (
+                              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#059669] text-white uppercase">
+                                You
+                              </span>
+                            )}
+                            {!saUser.isActive && (
+                              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded bg-red-100 text-red-700 uppercase">
+                                Suspended
+                              </span>
+                            )}
+                          </div>
+                          <span className="text-xs text-slate-500">{saUser.email}</span>
+                        </div>
+
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <button
+                            type="button"
+                            onClick={() => openEditUser(saUser)}
+                            className="px-3 py-1.5 rounded-lg bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                          >
+                            <Edit className="w-3.5 h-3.5" />
+                            <span>{isSelf ? 'Edit Self Info' : 'Edit Info'}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => openResetPasswordModal(saUser)}
+                            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                          >
+                            <Key className="w-3.5 h-3.5 text-[#10B981]" />
+                            <span>Reset Password</span>
+                          </button>
+
+                          {!isSelf && (
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteUser(saUser)}
+                              className="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                              title="Delete this Super Admin account"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                              <span>Delete</span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* SUPER ADMIN ONLY: ADMINS & PERMISSIONS MANAGEMENT SECTION */}
             {user.role === 'superadmin' && (

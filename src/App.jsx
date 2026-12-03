@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import AIChatWidget from './components/AIChatWidget';
 import SplashScreen from './components/SplashScreen';
 import Home from './pages/Home';
 import AboutUs from './pages/AboutUs';
@@ -90,6 +89,11 @@ export default function App() {
     localStorage.removeItem('swift_user');
   };
 
+  const handleUpdateUser = (updatedUser) => {
+    setUser(updatedUser);
+    localStorage.setItem('swift_user', JSON.stringify(updatedUser));
+  };
+
   return (
     <Router>
       {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
@@ -132,6 +136,7 @@ export default function App() {
                   user={user}
                   onLogin={handleLogin}
                   onLogout={handleLogout}
+                  onUpdateUser={handleUpdateUser}
                 />
               }
             />
@@ -139,8 +144,6 @@ export default function App() {
         </main>
 
         <Footer lang={lang} />
-
-        <AIChatWidget />
 
         {activeLabel && (
           <LabelGenerator shipment={activeLabel} onClose={() => setActiveLabel(null)} />

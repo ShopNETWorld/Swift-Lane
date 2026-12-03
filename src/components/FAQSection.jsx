@@ -71,7 +71,7 @@ export default function FAQSection({ lang = 'en' }) {
                 No matching questions found for &ldquo;{searchTerm}&rdquo;.
               </p>
               <p className="text-xs text-slate-500 dark:text-emerald-200/70 mt-1">
-                Use our 24/7 AI Support assistant in the bottom-right corner for immediate help.
+                Email support@goswiftlane.com or visit our Contact page for immediate help.
               </p>
             </div>
           ) : (

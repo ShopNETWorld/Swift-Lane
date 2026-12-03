@@ -601,4 +601,44 @@ router.post('/users/:id/reset-password', authenticateToken, requireRole('superad
   });
 });
 
+// ─── 11. DELETE /api/auth/users/:id (SUPER ADMIN ONLY) ────────────────────────
+// Super Admin can delete any other superadmin, admin, or client account
+router.delete('/users/:id', authenticateToken, requireRole('superadmin'), async (req, res) => {
+  const { id } = req.params;
+
+  if (id === req.user.id) {
+    return res.status(400).json({ error: 'You cannot delete your own currently logged-in account.' });
+  }
+
+  const { data: targetUser, error: findErr } = await supabase
+    .from('users')
+    .select('id, email, full_name, role')
+    .eq('id', id)
+    .single();
+
+  if (findErr || !targetUser) {
+    return res.status(404).json({ error: 'User not found.' });
+  }
+
+  const { error: deleteErr } = await supabase
+    .from('users')
+    .delete()
+    .eq('id', id);
+
+  if (deleteErr) {
+    console.error('Delete user error:', deleteErr);
+    return res.status(500).json({ error: 'Failed to delete user account.' });
+  }
+
+  logSecurityEvent(
+    'USER_DELETED',
+    req,
+    `Deleted: ${targetUser.email} (${targetUser.role}) by ${req.user.email}`
+  );
+
+  res.json({
+    message: `Account "${targetUser.full_name}" (${targetUser.role}) has been deleted.`
+  });
+});
+
 export default router;
