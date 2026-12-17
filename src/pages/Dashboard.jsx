@@ -174,9 +174,17 @@ export default function Dashboard({ lang = 'en', user, onLogin, onLogout, onUpda
       const shpRes = await apiFetch('/api/shipments', {
         headers: { Authorization: `Bearer ${token}` }
       });
+      if (shpRes.status === 401 || shpRes.status === 403) {
+        setLoginError('Your session expired. Please log in again.');
+        onLogout();
+        return;
+      }
       if (shpRes.ok) {
         const shpData = await shpRes.json();
         setShipments(shpData);
+      } else {
+        const errData = await shpRes.json().catch(() => ({}));
+        flashMessage(errData.error || `Failed to load shipments (HTTP ${shpRes.status}).`);
       }
 
       // 2. SuperAdmin / Admin data (Scoped by backend)
